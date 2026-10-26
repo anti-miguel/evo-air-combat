@@ -1,0 +1,7 @@
+include LICENSE README.md EXPERIMENTS.md
+recursive-include docs *.md *.png
+recursive-include reports *.json
+recursive-include notebooks *.ipynb
+recursive-include experiments *.py *.md
+recursive-include scripts *.py
+recursive-include tests *.py

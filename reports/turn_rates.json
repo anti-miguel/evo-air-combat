@@ -1,0 +1,38 @@
+{
+  "speed_bands_mps": [
+    [
+      40,
+      60
+    ],
+    [
+      60,
+      80
+    ],
+    [
+      80,
+      100
+    ]
+  ],
+  "real_fights_p90_deg_s": [
+    67.0,
+    64.7,
+    43.9
+  ],
+  "learned_p90_deg_s": [
+    66.4,
+    64.8,
+    48.3
+  ],
+  "hand_fitted_p90_deg_s": [
+    56.3,
+    58.6,
+    50.5
+  ],
+  "real_fights": 14,
+  "learned_exposure_aircraft_s": [
+    3013.0,
+    2517.2,
+    2.933
+  ],
+  "provenance": "Rounded comparison table from the recorded 14-fight review; raw game logs are not redistributed. Simulator exposures from the Part A report."
+}

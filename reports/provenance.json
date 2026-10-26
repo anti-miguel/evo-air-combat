@@ -1,0 +1,73 @@
+{
+  "predictor_step1.json": {
+    "source_label": "step1_results.json",
+    "source_sha256": "cdaced3437c438666001e11fe39b39671978a341d003ec67349ed0609a35e025",
+    "public_sha256": "1e0a4736153a3d0ce4eb735f3c73a80624e1166b3a3b6ef65a914a56b76bd24a"
+  },
+  "predictor_step1_no_controls.json": {
+    "source_label": "step1_results_nostick.json",
+    "source_sha256": "b41ddce65da7139dc621836de5971977a1497734ebf79834ff31bf578a068ce0",
+    "public_sha256": "e7d6ad5b89777fb3ae387d777010a2861ce4c0ab46ac8e616a6111c6dd8b2cf1"
+  },
+  "predictor_export.json": {
+    "source_label": "training_report.json",
+    "source_sha256": "4b360040b1dc13bebe3001fc1a2c37afa85605f502b57869de2a17fee16e5c93",
+    "public_sha256": "d0fba1c80d3cf774b67f2015cefed6d7a0589c23f7bd3c9eac4e8c2998bac850"
+  },
+  "plant_results.json": {
+    "source_label": "plant_spec.json",
+    "source_sha256": "50e5769de259a4c1aff2e83cee9c0dde973fa7b9570c7055b930be22416ce877",
+    "public_sha256": "cfd03f04f6a89eecf8075a3c6b194fc97f0b7d775c1c8db403b896eabdf225e4"
+  },
+  "planner_012.json": {
+    "source_label": "summary.json",
+    "source_sha256": "26ca249dcedf297fa233ae88bd433dd2940577362f7421c89b04139034210b07",
+    "public_sha256": "e5b1bece9b89b8a42230e9b5fa34fd796436f3d971395cf779862db7a7c73cef"
+  },
+  "imitation_round_0.json": {
+    "source_label": "round-0.json",
+    "source_sha256": "1f15cc352ef8be9f6aa9e7559ec6c7945b873635930ad2d702a75921e0d0e1a7",
+    "public_sha256": "85a5305f419e9576546d330f402fd556b9508afaf9bc381df593b114c9808e93"
+  },
+  "imitation_round_1.json": {
+    "source_label": "round-1.json",
+    "source_sha256": "192d12bed7663dede26e6ff7ab2cb1f7d98d59f4081f4e13f8bd2d7081b64e4d",
+    "public_sha256": "67df626767c3490b7097c7cc5158482be1f7bd0742550d7b8d4f857121d5f37f"
+  },
+  "imitation_round_2.json": {
+    "source_label": "round-2.json",
+    "source_sha256": "0924803ba25157f1fcf05a613aa3c1d04b0d373bc0cc0eaf99289184d4c4d265",
+    "public_sha256": "69cfd791d6c3cfc750b756672a0bc2fedc9ed9c2d8f3311e9c086eb08c79e89d"
+  },
+  "imitation_round_3.json": {
+    "source_label": "round-3.json",
+    "source_sha256": "387661dad1858306943a4ff8d7d4055c852644f666315dcacdbe9021426c9f63",
+    "public_sha256": "5f27c2ee3ad05df131374b05f4350bba2448d42669479e6768cd1a9a3651267e"
+  },
+  "turn_rates.json": {
+    "source_label": "recorded comparison table",
+    "source_sha256": "6585182260539c3b381be94ee55d6a8a0ccad1a36ca0ab1be19bdf8de61fcd88",
+    "public_sha256": "aa9859ff99648d87e3be776d782058b39c986dbd750d30ad42f300f32a2c0ecd"
+  },
+  "ppo_curves.json": {
+    "source_label": "curves.json",
+    "source_sha256": "7bea1e604c4a292465136f46f6f91de33af2fa1193d580bf776dc45637c14f63",
+    "public_sha256": "d134953dd6105e08a851f8e523b98e477b060cc4f6c7ec26b9678283c185abfc"
+  },
+  "ppo_selection.json": {
+    "source_label": "selection.json",
+    "source_sha256": "51f2c79aaeda65d248563259be2ce7838bdffb91b532c2c6d3467d68bafe5aff",
+    "public_sha256": "15974a0da3af35a93936ce567fe9c3856ce04b78dd4866a583fe47f73998a1df"
+  },
+  "ppo_training-completion.json": {
+    "source_label": "training-completion.json",
+    "source_sha256": "f63cbc851967ac2eb0c5068adafb371e7fa7b1bec1c7da31a121d7066da727c3",
+    "public_sha256": "200877ede36e4722ffff81003717984b1483bc7bd23ba088cfd94e7f366ec54a"
+  },
+  "experiment_record": {
+    "source_label": "experiment narrative",
+    "source_sha256": "3877acbb9962ba241c45708d4a62818151e65c4fa3fcbda62b6c9280533ab1e6",
+    "curation": "Public narrative transcribed and edited; source-reported measurements distinguished from local checks."
+  },
+  "hash_convention": "Source hashes use original bytes. Public JSON hashes normalise line endings to LF."
+}

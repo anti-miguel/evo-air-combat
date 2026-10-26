@@ -1,0 +1,25 @@
+{
+  "fights": 91,
+  "samples": 12129,
+  "feature_version": 1,
+  "stick": {
+    "constant-turn": {
+      "1s_median_m": 6.099911900753098,
+      "2s_median_m": 30.163800753018748
+    },
+    "model": {
+      "1s_median_m": 2.010093092168889,
+      "2s_median_m": 10.759677059569379
+    }
+  },
+  "no_stick": {
+    "constant-turn": {
+      "1s_median_m": 6.099911900753098,
+      "2s_median_m": 30.163800753018748
+    },
+    "model": {
+      "1s_median_m": 2.750490847128708,
+      "2s_median_m": 12.858882485997032
+    }
+  }
+}

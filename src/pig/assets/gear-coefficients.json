@@ -1,0 +1,10 @@
+{
+  "coefficients": {
+    "drag": 0.10289949221133561,
+    "attack_drag": 0.06283615031629368,
+    "lift_multiplier": 0.9376393804702166,
+    "throttle_relief": 0.26224555840108005
+  },
+  "raising_s": 1.27,
+  "lowering_s": 1.0
+}

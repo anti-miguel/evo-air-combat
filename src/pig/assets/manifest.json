@@ -1,0 +1,49 @@
+{
+  "hash_convention": "SHA256 of bytes; JSON text uses LF line endings.",
+  "files": {
+    "plant.pt": {
+      "sha256": "30b8bac107bb255d1d9f6d41945e90f9f41212c05eb20380333ae55be21416fe",
+      "original_sha256": "76fe9f75635911643e134ffd6af00d641fb2e23d7057b9170b8883664ce43a02",
+      "parameter_tensors_unchanged": true,
+      "changes": "Numerical metadata arrays converted to tensors for restricted loading."
+    },
+    "predictor_stick.pt": {
+      "sha256": "d8804d003d68550cd03d8e098955a439ebc611dedc8b0ff113a4bd942129246d",
+      "original_sha256": "09c89182c4f3e66313c65d96504b40e775073c1dda3f0243751a34653a65208f",
+      "parameter_tensors_unchanged": true,
+      "changes": "Numerical metadata arrays converted to tensors for restricted loading."
+    },
+    "predictor_no_stick.pt": {
+      "sha256": "31901dab20fc3d0330da3fd65e74d86c485f1c304cecc52f51b189dfe4f52cad",
+      "original_sha256": "d28fa945514b7fd2ddc363a717ae813c3b2d4f3403608418d9753aeffa00236f",
+      "parameter_tensors_unchanged": true,
+      "changes": "Numerical metadata arrays converted to tensors for restricted loading."
+    },
+    "flight-coefficients.json": {
+      "sha256": "fcb20ae52ac5a71b4b2d286da98743db99bc5f9549e1e6deb79e087d94502b62"
+    },
+    "gear-coefficients.json": {
+      "sha256": "0489faa20cdde5b531bfadde400ee99d13bbf30eda740c395b94606c2a31f3a9"
+    },
+    "missile-fit.json": {
+      "sha256": "5f8cfff198423398fb78cd339300f6248bb5222c59cf9f30935ff45b1579d24f"
+    },
+    "plant_spec.json": {
+      "sha256": "b5964b11f36f9bda7eecdbdc0edeba23ea841fbe5bf6b6de77b5685d9bd77c28"
+    },
+    "replay_check.npz": {
+      "sha256": "c23d9f4b21dd256e1b70c9bcb8883ff5d27e34d0707521fe274fb2ba4d440f90"
+    },
+    "starts.json": {
+      "sha256": "ee7f021919337539b19d5cae42c4e9043ff74e4732dba5c5f3980558abd7c79a"
+    },
+    "student_010.pt": {
+      "sha256": "b51aba9ab215a9ef1220f8c50d21d6658cb745707d7121f73c4d4e3bfe393a02",
+      "original_sha256": "b51aba9ab215a9ef1220f8c50d21d6658cb745707d7121f73c4d4e3bfe393a02",
+      "parameter_tensors_unchanged": true
+    },
+    "student_010_vector.json": {
+      "sha256": "60bace13beaa013a374b9d652b49a4b054032d1ab9c65ce2e010d2a4d3477e80"
+    }
+  }
+}
