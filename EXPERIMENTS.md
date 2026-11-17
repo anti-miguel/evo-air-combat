@@ -1,4 +1,4 @@
-# Experiment record: 001–012
+# Experiment record: 001–023
 
 The research question changed as evidence accumulated: first learn pursuit, then close a duel, then establish planning headroom, then imitate a privileged planner, and finally repair the dynamics model. Failed experiments are retained because they explain those changes.
 
@@ -125,8 +125,92 @@ An explicit amendment clamped only the altitude feature and excluded it from the
 
 A subsequent throughput check failed exact full-plan equality across batch sizes even when current commands matched. Cached plans seed future searches, so matching the current command was insufficient. The source protocol was amended to require repeatability within a fixed batch size and report cross-batch differences descriptively. Batch 100 passed that check; forecast acquisition plus fitting fit the declared budget.
 
-**Snapshot boundary:** learned-plant DAgger had launched and was still in progress when this public record was prepared. Partial round files do not establish a completed outcome. The release neither runs nor modifies that job, and makes no claim about its eventual result.
+**Snapshot boundary:** learned-plant DAgger had launched and was still in progress when this record was first published (2026-10-26). Partial round files do not establish a completed outcome. The release neither runs nor modifies that job, and makes no claim about its eventual result.
+
+## 013 — Pursuit with a learned mode switch
+
+**Hypothesis:** a pilot that flies pure pursuit by default, with a small network deciding from the fight context when to switch to another manoeuvre, beats pursuit alone.
+
+A privileged switcher, which sees each mode's simulated outcome, passed the headroom gates over 2,000 games: switching between seven native modes is worth having in principle. The observable selector learned to imitate it (five supervised rounds, no PPO) did not keep that advantage. Against the scripted opponent it went **38 / 69 / 93** (net **−0.275**, 95% CI [−0.385, −0.165]) and spent 53% of the time in pursuit anyway.
+
+**Conclusion:** the switching headroom is real, but the observable selector did not capture it.
+
+## 014 — Train the selector on scores, not choices
+
+**Hypothesis:** learning the teacher's score for every mode, rather than only its argmax, gives the selector a better signal.
+
+The offline gate failed. The best regression candidate reached a validation regret of 1.288 against a gate of 1.222, barely better than never switching (1.357). A separate observable rollout teacher, which simulates each mode from observed state only, lost **31 / 26 / 143** (net **−0.560**). It was worse than pursuit alone by −0.160 [−0.295, −0.030], and 84% of its few wins came from opponent crashes.
+
+**Conclusion:** neither the scored selector nor the observable look-ahead recovered the privileged switcher's headroom.
+
+## 015 — A safety filter for clean fights
+
+**Hypothesis:** separating "fight well" from "don't collide or hit the ground" makes later learning cleaner. Real pilots rarely collide during fights.
+
+A batched safety filter was added in front of the native steering, leaving the pilots, plant, weapons and collision distance unchanged. Its parameters were tuned on training starts. The paired evaluation stopped when its baseline replay did not reproduce the earlier reference fights. The cause, a change of batch layout, was diagnosed, but restoring exact comparability needed a new protocol, and the evaluation was not relaunched.
+
+**Conclusion:** the filter exists and was tuned, but there is no accepted evaluation of its effect.
+
+## 016 — Can the pilots punish mistakes?
+
+**Hypothesis:** if one side suffers human-like attention lapses (freezing, or circling without tracking the opponent), a good pilot converts those mistakes into kills.
+
+The longest forced lapses raised gun opportunities by up to **+0.29** per game (95% CI [+0.20, +0.37]). Clean conversion uplift stayed at about zero. Missed chances rose with lapse length. Part B, with lapses as random fatigue, found no positive 95% interval for clean conversion at any rate, so no further scope was admitted.
+
+**Conclusion:** the pilots get the chances that mistakes create, but don't finish them.
+
+## 017 — Speed management for a closer press
+
+**Hypothesis:** holding the speed of best sustained turn lets the attacker point faster.
+
+A diagnosis gate first checked whether there was headroom. The best sustained point (70 m/s, 55.1°/s) was only **−0.76°/s** from what the attacker already achieved in close fights, against a required +5°/s. The speed-management wrapper was therefore never tuned or evaluated.
+
+**Conclusion:** in this plant, the attacker already turns near its sustained limit. Speed management alone has no room to help.
+
+## 018 — Second airframe, fresh Lazer data
+
+**Hypothesis:** a learned plant for a second, slower aircraft (the Pyro) gives a turn-rate advantage worth exploiting, and fresh Lazer data confirm the 012 plant.
+
+New Lazer flights confirmed the frozen 012 plant: one-second median position error **0.91 m** and nose error **3.0°**, inside limits. The Pyro plant passed its mandatory low and dive bands but failed the all-band and high-band accuracy comparisons, so the turn sweeps and Part B never ran.
+
+**Conclusion:** the Lazer plant generalises to new data. The Pyro plant is not accurate enough to build on.
+
+## 019 — Multi-step training of the learned plant
+
+**Hypothesis:** fine-tuning the 012 plant on multi-step rollouts (curriculum up to 2 s) cuts long-horizon error.
+
+The gains were small and below the gate. On the first test set, the median two-second position error went from 6.86 m to **6.40 m** and nose error from 10.5° to **9.7°**. One-second errors moved by a few percent. The frozen 012 plant stayed in use.
+
+**Conclusion:** compounding error beyond one second remains the plant's main limitation.
+
+## 020 and 021 — Brake decisions and crossing turns
+
+**Hypothesis:** adding a learned brake decision (020), or a crossing-turn manoeuvre (021), to the scripted bot's tactics improves its results.
+
+Both were nulls. The brake decision changed the paired net by −0.005 (95% CI [−0.02, 0]). The best crossing-turn cohort changed it by +0.005 [−0.03, +0.04], and its crossing attempts almost never led to a shot.
+
+**Conclusion:** small tactical add-ons to the scripted pilot did not move outcomes.
+
+## 022 — Cloning the author's flying
+
+**Hypothesis:** a policy cloned from the author's own logged controls flies more like a human and fights better than the scripted pilot.
+
+A small network trained on 70 logged fights (18 held out) predicted the held-out controls well: mean squared error **0.066**, against 0.096 for repeating the last input and 0.97 for the scripted pilot. Flown closed loop in the simulator, it went **44 / 17 / 139**, but almost none of those results were clean gun kills: 79 games ended in collisions, and the clean-kill net was 0 (95% CI [−0.015, +0.015]). It matched the author's off-nose time within tolerance but not his results.
+
+**Conclusion:** imitating the controls reproduced how the author flies, not how he wins.
+
+## 023 — Calibrating the simulator against a human
+
+**Hypothesis:** the simulator, flown by a stand-in for the human, reproduces the outcomes and geometry of the author's real duels against a scripted bot.
+
+Most of the gap traced to the human's gun model. In simulation good aim turned into kills about six times less often than in the game. A refit effective hit radius (16.1 m, against 5 m) brought simulated win shares close to tolerance on the held-out half. The bot side matched once its 13 historical versions were reconstructed frame for frame.
+
+The final test, fixed in advance, used 31 fresh duels against a frozen, version-stamped bot. **The simulator failed it:** the human won 87% of the real duels, while the deciding stand-in won 44% in simulation, and 6 of 13 checks failed. Simulated stand-ins also won head-on passes, which the human never did. The full write-up is in [`docs/experiment-023.md`](docs/experiment-023.md).
+
+**Conclusion:** the simulator is not accepted as calibrated against human play, so nothing tuned in it is claimed to transfer to fights against people.
 
 ## What these failures changed
 
 The record moved from reward tuning toward model fidelity, causal observations, privileged-teacher disclosure, explicit cohort boundaries, and mechanism gates. Ceiling traps, ground traps and timeout stalling are documented task failures. A model that predicts trajectories better is a useful result even while the learned combat pilot remains unsuccessful.
+
+Experiments 013–023 pushed the same lesson further. Every learned or added tactic was judged against a gate fixed in advance, and most stopped there. The last one, 023, tested the simulator itself against real human duels and failed. That moves the next step from simulated training back to the game: a better learned model of the aircraft, and evaluation in real fights.

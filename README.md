@@ -4,7 +4,7 @@ PIG (Programmed Intelligence) is a personal machine-learning research project fo
 
 The strongest result so far is the flight model. A neural dynamics model trained on **560,202 recorded frames** predicts real flight more accurately than the original hand-fitted plant. The planner can exploit that model to win a fixed simulator matchup. Learning to reproduce the planner remains an open problem: imitation falls short, and PPO repeatedly discovers ways to exploit the task.
 
-This repository contains the offline simulator, planning and learning code, small model exports (including the final imitation pilot), a replay sample, and the record of experiments 001–012. It runs independently of the game.
+This repository contains the offline simulator, planning and learning code, small model exports (including the final imitation pilot), a replay sample, and the record of experiments 001–023 (code and reports for 001–012; written records for 013–023). It runs independently of the game.
 
 ## Results
 
@@ -81,7 +81,7 @@ The notebook checks stored dynamics, compares predicted and recorded endpoints, 
 
 PPO initially achieved **0.03%** success on a pursuit suite solved **94.3%** of the time by pure pursuit. Later runs exposed ceiling traps, ground traps and timeout stalling. A high score was repeatedly a reason to inspect the win mechanism.
 
-[EXPERIMENTS.md](EXPERIMENTS.md) records all twelve experiments, including failed gates, excluded cohorts, the teacher–student gap, and the unfinished learned-plant DAgger run at this release's snapshot. In experiment 011, training stopped after two consecutive validations exceeded the opponent-crash-win limit. Its selected validation score is not a final test result.
+[EXPERIMENTS.md](EXPERIMENTS.md) records experiments 001–023, including failed gates, excluded cohorts, the teacher–student gap, the learned-plant DAgger run that was unfinished at the first release, and the failed calibration of the simulator against human duels (023). In experiment 011, training stopped after two consecutive validations exceeded the opponent-crash-win limit. Its selected validation score is not a final test result.
 
 ![DAgger fitting loss and fixed-cohort held-out agreement across four rounds](docs/figures/imitation_curves.png)
 
