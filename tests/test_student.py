@@ -129,5 +129,8 @@ def test_final_pilot_export_vector_reproduces_on_cpu():
     vector = json.loads((ASSETS / "student_010_vector.json").read_text())
     model = load_student()
     values = torch.tensor(vector["input"], dtype=torch.float32)
-    assert torch.equal(model(values), torch.tensor(vector["continuous_output"]))
-    assert torch.equal(model.act(values), torch.tensor(vector["command"], dtype=torch.float64))
+    # The last decimals vary between CPUs, so compare with a small tolerance.
+    expected = torch.tensor(vector["continuous_output"])
+    torch.testing.assert_close(model(values), expected, atol=1e-6, rtol=1e-6)
+    command = torch.tensor(vector["command"], dtype=torch.float64)
+    torch.testing.assert_close(model.act(values), command, atol=1e-6, rtol=1e-6)
