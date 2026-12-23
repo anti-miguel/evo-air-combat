@@ -1,6 +1,6 @@
-# How PIG got here
+# How EVO got here
 
-PIG did not start as a research project. It started as a script that streamed telemetry from the game to a small Python server, which tried to fly the jet by copying recorded flying. That prototype barely worked. The project today is a simulator, a learned flight model and a set of experiments with pass/fail gates decided in advance.
+EVO did not start as a research project. It started as a script that streamed telemetry from the game to a small Python server, which tried to fly the jet by copying recorded flying. That prototype barely worked. The project today is a simulator, a learned flight model and a set of experiments with pass/fail gates decided in advance.
 
 This page explains how one became the other, including the parts that failed. Most of the useful lessons came from those.
 
@@ -40,7 +40,7 @@ The likely failure mode is the textbook one for behaviour cloning: small errors 
 
 ## 2. Build a sandbox
 
-PIG split the problem in two. A tactical layer decides where to go; a low-level controller turns that into stick inputs. Around it came an offline simulator with a [hand-fitted aircraft model](../src/pig/sim/flight.py), [scripted opponent pilots](../src/pig/sim/scripted_v2.py), frozen evaluation suites, and claims that had to pass a gate before being believed.
+EVO split the problem in two. A tactical layer decides where to go; a low-level controller turns that into stick inputs. Around it came an offline simulator with a [hand-fitted aircraft model](../src/evo/sim/flight.py), [scripted opponent pilots](../src/evo/sim/scripted_v2.py), frozen evaluation suites, and claims that had to pass a gate before being believed.
 
 The first serious result was humbling. On the hard suite, PPO from scratch succeeded in **0.03%** of engagements, against **94.3%** for pure pursuit. A behaviour-cloning warm start and a pre-fitted critic made the easy suite reliable, but on the hard suite the learned pilot still fell short of the simple rule. Both two-sided training studies failed their gates. The details are in [experiments 001 to 008](../EXPERIMENTS.md#001--pursuit-from-scratch).
 

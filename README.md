@@ -1,6 +1,6 @@
-# PIG — learning an air-combat pilot
+# EVO — learning an air-combat pilot
 
-PIG (Programmed Intelligence) is a personal machine-learning research project for air combat in GTA V. The question is whether a pilot can learn useful combat behaviour from a planner when the flight dynamics, observations, and scoring rules are imperfect.
+EVO is a personal machine-learning research project for air combat in GTA V. The question is whether a pilot can learn useful combat behaviour from a planner when the flight dynamics, observations, and scoring rules are imperfect.
 
 The strongest result so far is the flight model. A neural dynamics model trained on **560,202 recorded frames** predicts real flight more accurately than the original hand-fitted plant. The planner can exploit that model to win a fixed simulator matchup. Learning to reproduce the planner remains an open problem: imitation falls short, and PPO repeatedly discovers ways to exploit the task.
 
@@ -61,7 +61,7 @@ python -m pip install -e ".[dev,plots,notebook]"
 python -m pytest -q
 python -m ruff check .
 python -m ruff format --check .
-python -m pig.demo --planner
+python -m evo.demo --planner
 ```
 
 The demo checks all **300 stored replay endpoints**, then runs one small CEM decision. Its shortened search is an API example, not a reproduction of the 200-game result. Tests default to CPU; CUDA tests require both a CUDA build and explicit `--run-gpu`.
@@ -90,11 +90,11 @@ PPO initially achieved **0.03%** success on a pursuit suite solved **94.3%** of 
 ## Repository
 
 ```text
-src/pig/sim/        Flight, weapons, scripted opponents, safety and batched duels
-src/pig/planning/   Sampling-based privileged planner
-src/pig/learning/   BC/DAgger, PPO, plant and predictor fitting
-src/pig/models/     Dynamics and opponent-trajectory inference
-src/pig/assets/     Small model exports, 300 replay cases, two starts
+src/evo/sim/        Flight, weapons, scripted opponents, safety and batched duels
+src/evo/planning/   Sampling-based privileged planner
+src/evo/learning/   BC/DAgger, PPO, plant and predictor fitting
+src/evo/models/     Dynamics and opponent-trajectory inference
+src/evo/assets/     Small model exports, 300 replay cases, two starts
 tests/             CPU regression and numerical contract checks
 experiments/       Commands for offline fitting
 reports/           Curated numeric results and provenance

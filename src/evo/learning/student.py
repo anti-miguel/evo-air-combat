@@ -3,8 +3,8 @@
 from dataclasses import dataclass
 import torch
 from torch import nn
-from pig.resources import ASSETS
-from pig.sim.flight import GtaLazerSpec, body_axis, inverse_rotate, norm
+from evo.resources import ASSETS
+from evo.sim.flight import GtaLazerSpec, body_axis, inverse_rotate, norm
 
 
 @dataclass(frozen=True)

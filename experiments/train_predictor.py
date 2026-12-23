@@ -7,8 +7,8 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from pig.learning.predictor_training import dataset, fit, grouped_predictions
-from pig.models.predictor import FEATURE_VERSION
+from evo.learning.predictor_training import dataset, fit, grouped_predictions
+from evo.models.predictor import FEATURE_VERSION
 
 
 def main():

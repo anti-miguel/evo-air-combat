@@ -6,8 +6,8 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from pig.learning.plant_training import load_lab, seg_dataset, train
-from pig.models.plant import FEATURES
+from evo.learning.plant_training import load_lab, seg_dataset, train
+from evo.models.plant import FEATURES
 
 
 def main():

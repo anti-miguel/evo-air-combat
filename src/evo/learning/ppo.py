@@ -4,7 +4,7 @@ import math
 import torch
 from torch import nn
 from torch.distributions import Normal, Bernoulli, kl_divergence
-from pig.learning.student import StudentPilot, pilot_snapshot
+from evo.learning.student import StudentPilot, pilot_snapshot
 
 
 class PilotPPO(nn.Module):

@@ -1,8 +1,8 @@
-from pig.resources import ASSETS
+from evo.resources import ASSETS
 import math
 import torch
-from pig.sim.flight import GtaLazerPlant, TensorState, State, dot
-from pig.sim.llc import GtaLLCv2
+from evo.sim.flight import GtaLazerPlant, TensorState, State, dot
+from evo.sim.llc import GtaLLCv2
 
 
 def fixture():

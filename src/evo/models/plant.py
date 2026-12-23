@@ -3,7 +3,7 @@
 from pathlib import Path
 import torch
 from torch import nn
-from pig.sim.flight import (
+from evo.sim.flight import (
     TensorState,
     GtaState,
     GtaLazerSpec,

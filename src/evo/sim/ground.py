@@ -2,7 +2,7 @@
 
 import math
 import torch
-from pig.sim.flight import body_axis, atan2, norm
+from evo.sim.flight import body_axis, atan2, norm
 
 
 def surface(state):

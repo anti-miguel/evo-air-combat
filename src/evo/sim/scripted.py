@@ -2,8 +2,8 @@
 
 import math
 import torch
-from pig.sim.flight import body_axis, dot, norm, unit, atan2
-from pig.sim import ground
+from evo.sim.flight import body_axis, dot, norm, unit, atan2
+from evo.sim import ground
 
 
 def signed(x):

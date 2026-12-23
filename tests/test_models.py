@@ -2,12 +2,12 @@ import numpy as np
 import pytest
 import torch
 
-from pig.learning.plant_training import features_np, train
-from pig.models.plant import LearnedLazerPlant, features
-from pig.models.predictor import History, const_turn
-from pig.models.trajectory import TrajectoryPredictor
-from pig.replay import initial_state, replay_report
-from pig.resources import ASSETS
+from evo.learning.plant_training import features_np, train
+from evo.models.plant import LearnedLazerPlant, features
+from evo.models.predictor import History, const_turn
+from evo.models.trajectory import TrajectoryPredictor
+from evo.replay import initial_state, replay_report
+from evo.resources import ASSETS
 
 
 def test_all_300_replay_endpoints_and_stored_network_vector():
@@ -79,7 +79,7 @@ def record(t):
         PF=[1, 0, 0],
         stick=[0, 0, 0, 1],
         your_hp=1000,
-        pig_hp=1000,
+        evo_hp=1000,
         your_gear=0,
     )
 

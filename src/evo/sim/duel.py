@@ -8,9 +8,9 @@ import math
 import numpy as np
 import torch
 from gymnasium import spaces
-from pig.resources import ASSETS
-from pig.sim.core.frames import axis_angle as numpy_axis_angle, multiply as numpy_multiply
-from pig.sim.flight import (
+from evo.resources import ASSETS
+from evo.sim.core.frames import axis_angle as numpy_axis_angle, multiply as numpy_multiply
+from evo.sim.flight import (
     GtaLazerPlant,
     State,
     TensorState,
@@ -20,10 +20,10 @@ from pig.sim.flight import (
     norm,
     unit,
 )
-from pig.sim.llc import GtaTacticalSteering
-from pig.sim.weapons import GtaWeapons
-from pig.sim.scripted import DGta
-from pig.sim.scripted_v2 import DGta2
+from evo.sim.llc import GtaTacticalSteering
+from evo.sim.weapons import GtaWeapons
+from evo.sim.scripted import DGta
+from evo.sim.scripted_v2 import DGta2
 
 
 BASELINES = ["D-B1", "D-BRK", "D-LAG", "D-T", "D-GTA", "D-GTA2"]
@@ -231,7 +231,7 @@ class GtaDuelEnv:
         if plant == "gta_lazer":
             self.plant = GtaLazerPlant.fitted(ASSETS / "flight-coefficients.json")
         elif plant == "learned_lazer":
-            from pig.models.plant import LearnedLazerPlant
+            from evo.models.plant import LearnedLazerPlant
 
             self.plant = LearnedLazerPlant(
                 plant_model_path,
@@ -541,7 +541,7 @@ class GtaDuelEnv:
             )
             tracked = torch.cat([tracked, self.tactical_gear[..., None]], -1)
             if self.ground_rules:
-                from pig.sim import ground
+                from evo.sim import ground
 
                 for mask, student in [(baseline & track_mask, False), (safety, True)]:
                     danger = ground.guard_trigger(self.state, student) & mask
@@ -549,7 +549,7 @@ class GtaDuelEnv:
                         danger, ground.pullout(self.state)[2], tracked[..., -1]
                     )
             elif self.student_ground_rules:
-                from pig.sim import ground
+                from evo.sim import ground
 
                 danger = ground.guard_trigger(self.state, True) & safety
                 tracked[..., -1] = torch.where(

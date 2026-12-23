@@ -1,7 +1,7 @@
 import numpy as np
 import torch
 from torch import nn
-from pig.learning.student import PilotObservation, pilot_snapshot
+from evo.learning.student import PilotObservation, pilot_snapshot
 
 
 def mixture_mask(seeds, round_index, decision, beta):

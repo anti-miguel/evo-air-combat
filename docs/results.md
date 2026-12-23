@@ -46,4 +46,4 @@ Experiment 011 stopped after 475 updates / 7,782,400 steps when opponent-crash w
 
 ## Provenance
 
-`reports/provenance.json` records hashes of the source reports and the curated copies. `src/pig/assets/manifest.json` records asset hashes and numerical-export notes. Paths and personal identifiers are omitted. This is a curated public record, not an untouched copy of the private workspace. Curated JSON files retain the original numerical values; PPO records remove execution metadata and internal locations. The source snapshot's experiment 012 training was still in progress. Its eventual outcome is deliberately unclaimed here.
+`reports/provenance.json` records hashes of the source reports and the curated copies. `src/evo/assets/manifest.json` records asset hashes and numerical-export notes. Paths and personal identifiers are omitted. This is a curated public record, not an untouched copy of the private workspace. Curated JSON files retain the original numerical values; PPO records remove execution metadata and internal locations. The source snapshot's experiment 012 training was still in progress. Its eventual outcome is deliberately unclaimed here.

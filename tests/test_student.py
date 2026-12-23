@@ -4,9 +4,9 @@ import inspect
 from types import SimpleNamespace
 import torch
 import json
-from pig.resources import ASSETS
-from pig.learning.student import load_student
-from pig.learning.student import (
+from evo.resources import ASSETS
+from evo.learning.student import load_student
+from evo.learning.student import (
     PilotSnapshot,
     PilotObservation,
     StudentPilot,

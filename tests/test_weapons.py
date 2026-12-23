@@ -2,8 +2,8 @@ import math
 import numpy as np
 import pytest
 import torch
-from pig.sim.flight import State, TensorState, dot
-from pig.sim.weapons import GtaWeapons, cannon_damage_rate, lock_envelope
+from evo.sim.flight import State, TensorState, dot
+from evo.sim.weapons import GtaWeapons, cannon_damage_rate, lock_envelope
 
 
 def aircraft(distance=250.0, target_faces_shooter=True):

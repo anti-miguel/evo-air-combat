@@ -19,7 +19,7 @@ The later envelope inventory covers 697,184 usable feature rows across all 196 f
 | `predictor_stick.pt` | Residual predictor with recorded control features | Privileged feature variant |
 | `predictor_no_stick.pt` | Predictor with control features zeroed | Default observable feature variant |
 
-All files are under `src/pig/assets` and included in the installed package. The sample has numerical arrays and no player identity fields. No game assets are included. The experiment-010 pilot export is included as a negative-result artifact (15% wins in its main matchup); `pig.learning.student.load_student()` loads it on CPU. The weights and numerical telemetry sample were supplied as owner-controlled project artifacts for this public release; no third-party dataset is bundled.
+All files are under `src/evo/assets` and included in the installed package. The sample has numerical arrays and no player identity fields. No game assets are included. The experiment-010 pilot export is included as a negative-result artifact (15% wins in its main matchup); `evo.learning.student.load_student()` loads it on CPU. The weights and numerical telemetry sample were supplied as owner-controlled project artifacts for this public release; no third-party dataset is bundled.
 
 The replay archive has arrays `p0`, `v0`, `M0`, `w0`, `gear`, `health`, `sticks`, `dts`, `steps`, `expected_p`, `expected_nose`, `expected_M`, `truth_p`, and `truth_nose`. A row contains at most 130 control intervals. Only the first `steps[row]` intervals are valid. Units are metres, metres per second, seconds and radians per second. It is a discontinuous set of windows, not a continuous recording or a representative accuracy benchmark.
 

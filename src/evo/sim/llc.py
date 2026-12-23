@@ -2,8 +2,8 @@
 
 import math
 import torch
-from pig.sim.flight import dot, norm, unit, body_axis, inverse_rotate, atan2
-from pig.sim.scripted import DGta
+from evo.sim.flight import dot, norm, unit, body_axis, inverse_rotate, atan2
+from evo.sim.scripted import DGta
 
 
 class GtaLLCv2:
@@ -243,7 +243,7 @@ class GtaTacticalSteering(DGta):
             direction = torch.where(survival_mask[..., None], offset, direction)
             self.remerge_side = torch.where(survival_mask, self.remerge_side, old["remerge_side"])
         if ground_rules and survival_mask is not None:
-            from pig.sim import ground
+            from evo.sim import ground
 
             floor = torch.where(survival_mask, ground.surface(state)[0], -1.0)
             sticks = self.steer(state, direction, dt_s, floor)
@@ -258,7 +258,7 @@ class GtaTacticalSteering(DGta):
                 guard_mask = guard_mask | student_safety_mask
             guarded, guard_throttle = self.ground_guard(state, sticks.clone(), throttle)
             if ground_rules or student_ground_rules:
-                from pig.sim import ground
+                from evo.sim import ground
 
                 if ground_rules:
                     guarded = sticks.clone()

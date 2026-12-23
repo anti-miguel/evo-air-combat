@@ -3,9 +3,9 @@
 import numpy as np
 import torch
 
-from pig.learning.predictor_training import Net
-from pig.models.predictor import FEATURE_VERSION, features
-from pig.resources import ASSETS
+from evo.learning.predictor_training import Net
+from evo.models.predictor import FEATURE_VERSION, features
+from evo.resources import ASSETS
 
 
 class TrajectoryPredictor:

@@ -2,7 +2,7 @@
 
 ## Goal
 
-PIG trains and evaluates air-combat policies in a physics-based simulator of GTA V's jet flight model, which has been validated against in-game telemetry. A policy tuned in the simulator is only useful if the simulator predicts how fights against a real human go. Experiment 023 asked a narrow question: **does the simulator, flown by a stand-in for the human, reproduce the outcomes and fight geometry of real duels between that human and a scripted bot?**
+EVO trains and evaluates air-combat policies in a physics-based simulator of GTA V's jet flight model, which has been validated against in-game telemetry. A policy tuned in the simulator is only useful if the simulator predicts how fights against a real human go. Experiment 023 asked a narrow question: **does the simulator, flown by a stand-in for the human, reproduce the outcomes and fight geometry of real duels between that human and a scripted bot?**
 
 ## Data
 

@@ -3,9 +3,9 @@ import math
 import numpy as np
 import torch
 from torch import nn
-from pig.sim.flight import GtaLazerPlant, TensorState
-from pig.resources import ASSETS
-from pig.models.plant import FEATURES
+from evo.sim.flight import GtaLazerPlant, TensorState
+from evo.resources import ASSETS
+from evo.models.plant import FEATURES
 
 GEAR = {0: 1.0, 1: 0.5, 3: 0.5, 4: 0.0}
 

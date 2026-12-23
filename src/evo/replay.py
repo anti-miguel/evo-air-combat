@@ -5,10 +5,10 @@ import json
 import numpy as np
 import torch
 
-from pig.learning.plant_training import quat_batch
-from pig.models.plant import LearnedLazerPlant
-from pig.resources import ASSETS
-from pig.sim.flight import TensorState, body_axis
+from evo.learning.plant_training import quat_batch
+from evo.models.plant import LearnedLazerPlant
+from evo.resources import ASSETS
+from evo.sim.flight import TensorState, body_axis
 
 
 def initial_state(data, rows=slice(None), device="cpu"):

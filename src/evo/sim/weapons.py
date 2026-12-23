@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 import math
 import torch
-from pig.sim.flight import dot, norm, unit, rotate, inverse_rotate, atan2, body_axis
+from evo.sim.flight import dot, norm, unit, rotate, inverse_rotate, atan2, body_axis
 
 
 def cannon_damage_rate(distance):

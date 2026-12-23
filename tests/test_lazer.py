@@ -1,9 +1,9 @@
-from pig.resources import ASSETS
+from evo.resources import ASSETS
 import numpy as np
 import pytest
 import torch
-from pig.sim.flight import GtaLazerPlant, State, TensorState
-from pig.sim.core.frames import body_axis
+from evo.sim.flight import GtaLazerPlant, State, TensorState
+from evo.sim.core.frames import body_axis
 
 
 COEFFICIENTS = ASSETS / "flight-coefficients.json"

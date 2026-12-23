@@ -2,9 +2,9 @@ import math
 import numpy as np
 import pytest
 import torch
-from pig.sim.flight import State, TensorState
-from pig.sim.duel import GtaDuelEnv
-from pig.sim.scripted import DGta
+from evo.sim.flight import State, TensorState
+from evo.sim.duel import GtaDuelEnv
+from evo.sim.scripted import DGta
 
 
 def aircraft():
@@ -120,7 +120,7 @@ def test_t2_final_channel_commands_gear_under_d1():
 
 
 def test_gta_oracle_terminal_and_damage_score_contract():
-    from pig.planning.cem import GtaOracle
+    from evo.planning.cem import GtaOracle
 
     env = GtaDuelEnv([980008] * 4)
     env.done[:3] = True

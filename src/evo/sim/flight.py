@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import numpy as np
 import torch
-from pig.sim.core.dynamics import State
+from evo.sim.core.dynamics import State
 
 
 @dataclass(frozen=True)

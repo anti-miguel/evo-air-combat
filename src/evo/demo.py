@@ -5,9 +5,9 @@ import json
 
 import torch
 
-from pig.planning.cem import GtaOracle
-from pig.replay import replay_report, sample_starts
-from pig.sim.duel import GtaDuelEnv
+from evo.planning.cem import GtaOracle
+from evo.replay import replay_report, sample_starts
+from evo.sim.duel import GtaDuelEnv
 
 
 def planner_step():

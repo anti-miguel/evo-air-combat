@@ -23,7 +23,7 @@ jobs:
       - run: python -m ruff check .
       - run: python -m ruff format --check .
       - run: python -m pytest -q
-      - run: python -m pig.demo --planner
+      - run: python -m evo.demo --planner
       - run: python scripts/run_notebook.py
       - run: python scripts/plot_results.py
       - run: python -m build

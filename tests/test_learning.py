@@ -3,15 +3,15 @@ import pytest
 import torch
 from torch.distributions import TanhTransform, TransformedDistribution
 
-from pig.demo import planner_step
-from pig.learning.gates import crash_exploit_stop, mechanism_gate
-from pig.learning.imitation import fit, gather
-from pig.learning.ppo import PilotPPO, advantages, anchor_weight, ppo_loss, reward_components
-from pig.learning.predictor_training import grouped_predictions
-from pig.learning.student import StudentPilot
-from pig.planning.cem import GtaOracle
-from pig.replay import sample_starts
-from pig.sim.duel import GtaDuelEnv
+from evo.demo import planner_step
+from evo.learning.gates import crash_exploit_stop, mechanism_gate
+from evo.learning.imitation import fit, gather
+from evo.learning.ppo import PilotPPO, advantages, anchor_weight, ppo_loss, reward_components
+from evo.learning.predictor_training import grouped_predictions
+from evo.learning.student import StudentPilot
+from evo.planning.cem import GtaOracle
+from evo.replay import sample_starts
+from evo.sim.duel import GtaDuelEnv
 
 
 def test_tanh_density_critic_isolation_and_finite_ppo_update():
@@ -113,7 +113,7 @@ def test_dagger_labels_visited_states_and_fit_holds_out_whole_episode():
 
 
 def test_predictor_grouped_cross_validation_keeps_fights_disjoint(monkeypatch):
-    from pig.learning import predictor_training as training
+    from evo.learning import predictor_training as training
 
     groups = np.repeat(np.arange(4), 8)
     x = np.c_[groups, np.zeros((32, 46))]

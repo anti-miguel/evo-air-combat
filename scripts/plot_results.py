@@ -19,7 +19,7 @@ def read(name):
 
 
 def save(figure, name):
-    figure.savefig(OUT / f"{name}.png", dpi=180, facecolor="white", metadata={"Software": "PIG"})
+    figure.savefig(OUT / f"{name}.png", dpi=180, facecolor="white", metadata={"Software": "EVO"})
     plt.close(figure)
 
 

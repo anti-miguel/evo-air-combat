@@ -1,7 +1,7 @@
 import hashlib
 import json
 
-from pig.resources import ASSETS
+from evo.resources import ASSETS
 
 
 def test_bundled_asset_hashes_survive_installation():

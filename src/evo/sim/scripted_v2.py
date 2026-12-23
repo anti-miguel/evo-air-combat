@@ -3,9 +3,9 @@
 import math
 import torch
 
-from pig.sim.flight import body_axis, dot, norm, unit, atan2
-from pig.sim.scripted import DGta, signed
-from pig.sim import ground
+from evo.sim.flight import body_axis, dot, norm, unit, atan2
+from evo.sim.scripted import DGta, signed
+from evo.sim import ground
 
 
 class DGta2(DGta):

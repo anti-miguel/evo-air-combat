@@ -2,7 +2,7 @@ import csv
 import numpy as np
 import torch
 from torch import nn
-from pig.models import predictor as core
+from evo.models import predictor as core
 
 
 def load_fight(f):

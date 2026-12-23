@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pig-research"
+name = "evo-air-combat"
 version = "0.1.0"
 description = "Model-based air-combat planning and learning from game telemetry"
 readme = "README.md"
@@ -18,13 +18,13 @@ plots = ["matplotlib>=3.9"]
 notebook = ["matplotlib>=3.9", "nbformat>=5", "nbclient>=0.10", "ipykernel>=6"]
 
 [project.scripts]
-pig-demo = "pig.demo:main"
+evo-demo = "evo.demo:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-pig = ["assets/*.json", "assets/*.npz", "assets/*.pt"]
+evo = ["assets/*.json", "assets/*.npz", "assets/*.pt"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

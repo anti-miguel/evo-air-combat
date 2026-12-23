@@ -64,7 +64,7 @@ def features(cur, back, no_stick=False):
             [np.linalg.norm(rel) / 200.0],
             [
                 cur["your_hp"] / 1000.0,
-                cur["pig_hp"] / 1000.0,
+                cur["evo_hp"] / 1000.0,
                 1.0 if cur["your_gear"] < 0.5 else 0.0,
             ],
         ]
@@ -88,7 +88,7 @@ def rec_from_row(r):
         stick=f("your_yaw", "your_pitch", "your_roll", "your_throttle"),
         valid=float(r["your_controls_valid"]),
         your_hp=float(r["your_health"]),
-        pig_hp=float(r["pig_health"]),
+        evo_hp=float(r["pig_health"]),
         your_gear=float(r["your_gear"]),
     )
 
