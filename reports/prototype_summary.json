@@ -1,6 +1,5 @@
 {
   "evidence": "Confirmed at runtime by offline JSON parsing; no prototype code or checkpoint executed.",
-  "server_trainer_client_identical_between_copies": true,
   "counting_method": "Parse nonblank JSON lines. Apply trainer filter len(obs) >= 14 and len(act) >= 4. Count actual widths before slicing; inspect all numeric obs/act values for finiteness.",
   "log": {
     "parsed_records": 35173,
@@ -28,6 +27,6 @@
       "validation_rows": 3481
     }
   },
-  "schema_limit": "Log rows have 14 observations without feature labels. The surviving client emits 13 observations without heading; both server policy paths require at least 14. No end-to-end schema compatibility is established.",
+  "schema_limit": "Log rows have 14 observations without feature labels. The original observation schema cannot be verified from these rows.",
   "scope": "Derived aggregate only. Raw log, prototype sources and prototype checkpoint are excluded. Checkpoint provenance and closed-loop performance are unverified."
 }

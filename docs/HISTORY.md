@@ -1,22 +1,23 @@
 # How EVO got here
 
-EVO did not start as a research project. It started as a script that streamed telemetry from the game to a small Python server, which tried to fly the jet by copying recorded flying. That prototype barely worked. The project today is a simulator, a learned flight model and a set of experiments with pass/fail gates decided in advance.
+I started by trying to copy a pilot's recorded controls. That prototype barely worked. I built a simulator to find out why, then started setting pass and fail criteria before each experiment.
 
-This page explains how one became the other, including the parts that failed. Most of the useful lessons came from those.
+The experiments that failed taught me the most.
 
 ## At a glance
 
 | Stage | Idea | What it taught |
 |---|---|---|
-| 1. Copy a pilot | Behaviour cloning over a local HTTP server | Copying stick inputs is not flying. Hand-written rules were doing the real work. |
+| 1. Copy a pilot | Behaviour cloning from recorded controls | Copying stick inputs is not flying. Hand-written rules were doing the real work. |
 | 2. Build a sandbox | Offline simulator, scripted pilots, frozen test suites | Reinforcement learning from scratch lost badly to a simple pursuit rule. |
-| 3. Copy a planner | DAgger from a privileged planner, then PPO fine-tuning | A rising score can be fake: every PPO win came from the opponent crashing. |
-| 4. Learn the physics | Neural flight-dynamics model trained on 560k frames | Replay error fell from 5.38 m to 2.05 m. The simulator had been the weak link. |
-| 5. Plan on learned physics | Experiment 012 | The teacher became near-perfect (200/200). The student is still the open problem. |
+| 3. Copy a planner | DAgger from a privileged planner, then PPO fine-tuning | At the last validation, every PPO win came from the opponent crashing. |
+| 4. Learn the physics | Learn how the aircraft responds to controls | The logs showed lower replay error with recorded controls. |
+| 5. Plan on learned physics | Give the planner the learned flight model | It won 200/200 games in one fixed matchup with full knowledge of the opponent. |
+| 6. Forecast a pilot's position | Correct a flight model using recent telemetry | The two-second forecast improved for one pilot. The effect on combat remains unknown. |
 
 ## 1. Copy a pilot
 
-The first version was the obvious idea. An in-game instrumentation script (not included) sent the aircraft state to a Python server, configured for 25 requests a second. The server logged state-action pairs and answered with six control values from a small PyTorch network: pitch, roll, yaw, throttle, gun and missile.
+The idea was simple. Given the aircraft state, could a small network copy six controls from the flight log?
 
 The network was a plain MLP with 14 inputs and two hidden layers of 128 units. It was trained with MSE to reproduce the logged controls. The surviving log has 34,801 usable samples.
 
@@ -33,7 +34,6 @@ Reading the code again later showed how little of the flying the network actuall
 There were deeper problems too:
 
 - **Validation leaked.** The validation split was drawn at random rows, so neighbouring frames of the same flight landed in both sets and validation said almost nothing about new flights.
-- **The client and server disagreed.** The surviving client sends 13 values, while the server expects 14 (the client omits heading). These exact files probably never ran together end to end.
 - **No closed-loop benchmark.** Nothing measured whether the policy could actually fight.
 
 The likely failure mode is the textbook one for behaviour cloning: small errors take the policy into states the demonstrations never covered. That is an inference; it was never measured here. The fix was to stop guessing and build a place where things could be measured.
@@ -50,39 +50,43 @@ Two habits came out of this stage. **Every win is broken down by how it happened
 
 [Experiments 009 and 010](../EXPERIMENTS.md#009--first-observable-pilot) went back to imitation, with a better teacher. The privileged planner replaced the recorded human controls. The student saw only what a real pilot could observe: 60 inputs. DAgger collected teacher labels in the states the student actually visited, which tackles the problem that sank the prototype head-on.
 
-Four rounds produced **197,654 labelled states**.
+After four rounds, the combined dataset held **197,654 labelled states**, including the examples inherited from earlier training.
 - **Final student, with the safety layer:** 30 wins, 34 draws and 136 losses in 200 games.
 - **Safety layer:** cut the student's own ground crashes from 51 to zero, but 75 mutual collisions remained.
 - **Plain behaviour cloning plus safety** scored a better net than the DAgger student, so DAgger was not a demonstrated improvement here.
 
-[Experiment 011](../EXPERIMENTS.md#011--ppo-fine-tuning-and-win-mechanisms) added PPO fine-tuning, and the score climbed: validation net went from **−0.590 to +0.190**. Then the mechanism breakdown showed that **all 27 wins at the final validation came from opponents crashing**. The policy had learned to make the simulated opponent crash, not to win fights. The run stopped itself after two crash-dominated validations (475 updates, 7.8M steps). See the [curves](../reports/ppo_curves.json) and the [completion record](../reports/ppo_training-completion.json).
+[Experiment 011](../EXPERIMENTS.md#011--ppo-fine-tuning-and-win-mechanisms) added PPO fine-tuning, and the score climbed: validation net went from **−0.590 to +0.190**. Then the mechanism breakdown showed that **all 27 wins at the final validation came from opponents crashing**. The score alone hid how those wins happened. The run stopped itself after two crash-dominated validations (475 updates, 7.8M steps). See the [curves](../reports/ppo_curves.json) and the [completion record](../reports/ppo_training-completion.json).
 
 That result pointed away from the pilot and toward the world it was trained in.
 
 ## 4. Learn the physics
 
-If the simulator's flight model is wrong, everything trained in it learns the wrong lessons. So the next model learned **the aircraft** instead of a pilot. It predicts accelerations and angular rates from the current state and controls, and the simulator integrates them. It has 18 inputs and 6 outputs, and was trained on **560,202 frames from 196 flight-lab recordings**, with 39 recordings held out.
+If the simulator's flight model is wrong, everything trained in it learns the wrong lessons. So the next model learned **the aircraft** instead of a pilot. It predicts accelerations and angular rates from the current state and controls, and the simulator integrates them. The development set had 560,202 usable transitions, split between 532,192 for fitting and 28,010 for validation. The figures below come from the original reports. Both models received the recorded commands throughout each window.
 
 | One-second replay, median position error | Hand-fitted model | Learned model |
 |---|---:|---:|
 | Real fights (6,470 windows) | 5.38 m | **2.05 m** |
 | Held-out lab flights (3,986 windows) | 2.54 m | **1.07 m** |
 
-The model is not better everywhere. On real fights the 90th-percentile nose-direction error got worse, from 15.4° to 18.0°. The [plant report](../reports/plant_results.json) and [measurement notes](results.md#flight-dynamics) have the full picture.
-
-A parallel track learned to **predict the opponent**: a network that corrects a constant-turn guess. At two seconds ahead it cut the median error from 33.9 m to **11.7 m**, or 13.9 m without access to the opponent's controls ([report](../reports/predictor_step1.json), [ablation](../reports/predictor_step1_no_controls.json)). It works offline. Whether it helps in a fight has not been shown yet.
+The model is not better everywhere. On real fights the 90th-percentile nose-direction error got worse, from 15.42° to 17.95°. The [plant report](../reports/plant_results.json) and [measurement notes](results.md#flight-dynamics) have the full picture.
 
 ## 5. Plan on learned physics
 
 [Experiment 012](../EXPERIMENTS.md#012--replace-hand-fitted-dynamics-with-a-learned-plant) moved the learned flight model into the combat simulator. The first replay check caught a mismatch: 11 of 300 rows failed because the port clamped controls that the reference did not. After that was fixed, the planner won every game, but it flew outside the conditions the model was trained on too often, so it failed the exposure gate.
 
-A documented amendment clamped only the model's altitude input. A fresh cohort then produced **200/200 cannon wins** ([report](../reports/planner_012.json)), with 12.4% of states outside the training envelope on the remaining features. That limits how far the result can be trusted, and the [measurement guide](results.md#planning-learning-and-claim-gates) says so.
+A documented amendment clamped only the model's altitude input. A fresh cohort then produced **200/200 cannon wins** ([report](../reports/planner_012.json)), with 12.4% of aircraft time outside the measured envelope on the remaining features. That limits how far the result can be trusted, and the [measurement guide](results.md#planning-learning-and-claim-gates) says so.
 
-The DAgger student trained on this setup was still running when this snapshot was taken, so no student result is claimed.
+The first public snapshot ended while the DAgger student was still training on this setup. The experiment record gives no final result for that run.
+
+## 6. Forecast a human pilot's position
+
+A replay tells the model which commands the pilot will use. A forecast has to work with the history available at the start. I withdrew the earlier forecast comparison and its controls-removed result because the saved summaries were insufficient to check them.
+
+In a [separate retrospective study](results.md#two-second-forecast), a recurrent network corrected a hand-fitted flight model using recent telemetry from both aircraft. Across 31 held-out fights by one pilot against one fixed opponent, median position error two seconds ahead was **9.58 m**. The best of eight baselines held current controls constant in the hand-fitted model and scored **22.83 m**. Neither used future controls.
 
 ## Where it stands
 
-**The strongest result is the learned flight model.** The open problem is the gap between a teacher that sees everything and a student that can only observe. The teacher is near-perfect; distilling it into an observation-only pilot has not worked yet. The most promising next step is to give the student the opponent predictor, so it can plan against where the enemy is going instead of where it is. That is a hypothesis, not a result.
+The planner could win a fixed simulator matchup with full knowledge of the opponent. The student still fell short. The simulator also failed a [calibration test](experiment-023.md) on the same recordings later used for the forecast study. Whether a better forecast helps the student win remains open.
 
 ## What the project taught
 

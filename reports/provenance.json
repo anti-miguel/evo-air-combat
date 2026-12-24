@@ -1,19 +1,4 @@
 {
-  "predictor_step1.json": {
-    "source_label": "step1_results.json",
-    "source_sha256": "cdaced3437c438666001e11fe39b39671978a341d003ec67349ed0609a35e025",
-    "public_sha256": "1e0a4736153a3d0ce4eb735f3c73a80624e1166b3a3b6ef65a914a56b76bd24a"
-  },
-  "predictor_step1_no_controls.json": {
-    "source_label": "step1_results_nostick.json",
-    "source_sha256": "b41ddce65da7139dc621836de5971977a1497734ebf79834ff31bf578a068ce0",
-    "public_sha256": "e7d6ad5b89777fb3ae387d777010a2861ce4c0ab46ac8e616a6111c6dd8b2cf1"
-  },
-  "predictor_export.json": {
-    "source_label": "training_report.json",
-    "source_sha256": "4b360040b1dc13bebe3001fc1a2c37afa85605f502b57869de2a17fee16e5c93",
-    "public_sha256": "d0fba1c80d3cf774b67f2015cefed6d7a0589c23f7bd3c9eac4e8c2998bac850"
-  },
   "plant_results.json": {
     "source_label": "plant_spec.json",
     "source_sha256": "50e5769de259a4c1aff2e83cee9c0dde973fa7b9570c7055b930be22416ce877",
@@ -69,5 +54,17 @@
     "source_sha256": "3877acbb9962ba241c45708d4a62818151e65c4fa3fcbda62b6c9280533ab1e6",
     "curation": "Public narrative transcribed and edited; source-reported measurements distinguished from local checks."
   },
-  "hash_convention": "Source hashes use original bytes. Public JSON hashes normalise line endings to LF."
+  "hash_convention": "Source hashes use original bytes. Public JSON hashes normalise line endings to LF.",
+  "forecast_2s.json": {
+    "source_label": "forecast/results.json",
+    "source_sha256": "a9f32f042fa363698b4f314986b3968c7b531b03e917e8e79d818bd8d60e557a",
+    "public_sha256": "bcc97ecf23820fa5e6ea372de53c7601b5c71cd6cedbfdce9be62b32fff44f54",
+    "curation": "Two-second summaries and paired bootstrap with study scope."
+  },
+  "forecast_errors.npz": {
+    "source_label": "forecast/predictions.json",
+    "source_sha256": "b8451c7f9d0d522b2c92d3d21ecd490b776eaf5b001c97ef4f739b4f0e4bc85f",
+    "public_sha256": "828ef2c887bc9656d50fe0b45029b1fc74fcb7bd2d217bf772b0cf7babc4b5b7",
+    "curation": "Anonymous fight index and two-second distances only."
+  }
 }

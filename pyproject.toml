@@ -15,7 +15,7 @@ dependencies = ["numpy>=2,<3", "torch>=2.3", "gymnasium>=1.2,<2"]
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.12", "build>=1"]
 plots = ["matplotlib>=3.9"]
-notebook = ["matplotlib>=3.9", "nbformat>=5", "nbclient>=0.10", "ipykernel>=6"]
+notebook = ["matplotlib>=3.9", "nbformat>=5", "ipython>=8", "matplotlib-inline>=0.1.6", "ipykernel>=6"]
 
 [project.scripts]
 evo-demo = "evo.demo:main"

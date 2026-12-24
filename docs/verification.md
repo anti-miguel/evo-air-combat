@@ -1,37 +1,33 @@
 # Release checks
 
-Checked locally on Windows with Python 3.13.2, CPU PyTorch 2.12.1, NumPy 2.2.4, Gymnasium 1.4.0, pytest 9.0.2, Ruff 0.17.1 and Matplotlib 3.10.9.
+## Set up a fresh environment
 
-| Check | Result |
-|---|---|
-| `python -m pytest -q` | **70 passed, 1 skipped in 28.10 s** |
-| GPU use | None; CUDA check skipped unless explicitly requested |
-| `python -m ruff check .` | Passed |
-| `python -m ruff format --check .` | Passed |
-| CPU notebook | All four code cells executed successfully |
-| Figure generation | Five figures regenerated and visually inspected |
-| Dynamics replay | 300/300 endpoints pass 0.01 m / 0.01° limits |
-| Maximum replay-port position discrepancy | 9.1127e−13 m |
-| Maximum replay-port nose discrepancy | 2.0097e−13 degrees |
-| Stored plant vector | Passes 1e−5 absolute tolerance |
-| Final imitation-pilot vector | Exact CPU agreement |
-| Three repacked model exports | Parameter and normalisation values unchanged |
-| Final imitation-pilot weights | Byte-identical to supplied export |
-| Offline fitting commands | Both complete one CPU epoch on temporary synthetic CSV fixtures |
-| Build | Wheel and source archive built successfully |
-| Installed wheel | Replay and small planner demo pass outside the repository |
-| Package data | Model exports, replay sample and integrity manifest present in wheel |
-| Publication scan | No excluded-term, personal-identifier, email or drive-path matches |
-| Binary metadata | Checkpoint string fields and replay-archive names also checked |
-| Documentation links | All local Markdown targets exist |
-| Git object integrity | No missing or corrupt objects |
+Use Python 3.11 or newer in a virtual environment. If you already have the dependencies, follow the [CPU instructions](../README.md#run-on-cpu) directly. Otherwise, from the repository root, install CPU PyTorch and the project with its optional development tools.
 
-The tests cover flight responses, weapons, gear, cloned-state identity, past-only observations, feature-frame conversion, raw controls, fixed-health and altitude-input contracts, grouped predictor splits, DAgger collection/fitting, mixed-action PPO gradients, timeout bootstrapping, reward accounting, mechanism gates, artifact hashes and the small CEM API path.
+```sh
+python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -e ".[dev,plots,notebook]"
+```
 
-Only the destination repository was executed or modified. Source files were read and copied; the running source training job was not controlled or used for verification. No GPU workload was launched.
+The following commands use the same environment. You can also use the source path in the README with the dependencies already installed. The notebook runs in the current Python process and updates its saved output. The plotting script writes to `docs/figures/`.
 
-## What remains source-reported
+```sh
+python -B scripts/check_forecast.py
+python -B -m pytest -q -p no:cacheprovider
+python -B -m evo.demo --planner
+python -B scripts/run_notebook.py
+python -B scripts/plot_results.py
+python -B -m ruff check .
+python -B -m ruff format --check .
+```
 
-The complete historical training runs, full replay cohorts, 200-game planner cohorts, and final combat tables were not rerun. The turn-rate game reference is a rounded recorded review of 14 fights; this release does not recompute it from raw telemetry. The predictor's source reports contain 90 and 91 fights, correcting the earlier 87-fight description. The learned-plant DAgger job was unfinished at the snapshot, so no eventual result is claimed.
+## What you can check locally
 
-The GitHub Actions configuration includes CPU jobs for Python 3.11 and 3.13 on Linux. Those remote jobs have not run locally; the observed checks above use Python 3.13 on Windows. The public data sample is sufficient for numerical contracts and demonstration, not for refitting the reported models or reproducing every historical experiment.
+- **Forecast.** The [score check](../scripts/check_forecast.py) reads anonymous distances for nine methods. It recomputes the median, mean and 90th percentile across 2,102 starts and checks the paired 95% intervals by resampling 31 whole fights. The GRU scored 9.58 m against 22.83 m for the hand-fitted model holding current controls. See the [method](results.md#two-second-forecast) for why the inputs matter.
+- **Flight replay.** For 300 lab windows, the CPU implementation must agree with the reference endpoints within 0.01 m and 0.01 degrees. These tolerances measure agreement between implementations. The sample mean error against recorded positions is a different quantity.
+- **Planner.** The demo takes one step with a shortened search. The tests also check the student export, flight dynamics, weapons, observation history, training updates, stopping criteria and file hashes. The CUDA test skips by default.
+- **Figures.** The [forecast](figures/forecast_2s.png) uses saved two-second results. The [flight replay](figures/plant_errors.png), [turn rates](figures/turn_rates.png), [imitation curves](figures/imitation_curves.png) and [PPO validations](figures/ppo_mechanisms.png) use historical records.
+
+## What remains unverified
+
+The public files do not provide the raw human recordings or the GRU checkpoint for new forecasts. The older constant-turn residual models only support separate [fitting examples](../experiments/README.md). The release checks do not repeat the historical training runs, full flight benchmarks or combat tournaments. The [replay viewer](fight-viewer/index.html) plays selected examples from the earlier planner experiments.

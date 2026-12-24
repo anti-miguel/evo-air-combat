@@ -80,33 +80,42 @@ def main():
     fig.supxlabel("* Learned model: only 2.933 aircraft-seconds in the 80–100 m/s band", fontsize=9)
     save(fig, "turn_rates")
 
-    step, no_controls = read("predictor_step1.json"), read("predictor_step1_no_controls.json")
-    fig, ax = plt.subplots(figsize=(7, 4), layout="constrained")
-    for data, key, name, color, marker in [
-        (step, "constant-turn", "Constant turn", GREY, "s"),
-        (no_controls, "mlp", "MLP: controls removed", ORANGE, "^"),
-        (step, "mlp", "MLP: recorded controls", BLUE, "o"),
-    ]:
-        values = [data[key]["e1_median"], data[key]["e2_median"]]
-        ax.plot([1, 2], values, marker=marker, color=color, label=name, linewidth=2)
-        for h, value in zip([1, 2], values):
-            ax.annotate(
-                f"{value:.1f}",
-                (h, value),
-                xytext=(7, 8 if key == "mlp" and name.endswith("removed") else 2),
-                textcoords="offset points",
-                color=color,
-            )
-    ax.set(
-        xlim=(0.92, 2.22),
-        ylim=(0, 39),
-        xticks=[1, 2],
-        xlabel="Prediction horizon (s)",
-        ylabel="Median position error (m)",
-        title="Opponent trajectories: 90-fight grouped CV",
+    study = read("forecast_2s.json")
+    boot = study["bootstrap"]
+    fig, ax = plt.subplots(figsize=(8, 3.3), layout="constrained")
+    fig.suptitle("Position error two seconds ahead", fontsize=15, fontweight="bold")
+    ax.set_title(
+        f"{boot['n']:,} overlapping starts in {boot['fights']} fights with one pilot"
+        " and one fixed opponent",
+        fontsize=10,
+        fontweight="normal",
+        color=GREY,
+        pad=10,
     )
-    ax.legend(frameon=False, loc="upper left")
-    save(fig, "predictor_horizon")
+    for y, method, color in [(1, "challenger", BLUE), (0, "hand_hold", GREY)]:
+        summary = boot["medians"][method]
+        middle = summary["estimate"]
+        low, high = summary["ci95"]
+        ax.barh(y, middle, height=0.48, color=color)
+        ax.errorbar(
+            middle, y, xerr=[[middle - low], [high - middle]], color="black", capsize=5, lw=1.5
+        )
+        ax.text(high + 0.6, y, f"{middle:.2f} m", va="center", fontweight="bold")
+    ax.set(
+        yticks=[1, 0],
+        yticklabels=["Hand-fitted model\n+ GRU correction", "Hand-fitted model\nheld controls"],
+        xlim=(0, 29),
+        ylim=(-0.55, 1.55),
+        xlabel="Median 3D distance to the recorded position (m)",
+    )
+    ax.spines["left"].set_visible(False)
+    ax.tick_params(axis="y", length=0, pad=9)
+    fig.supxlabel(
+        "No future controls. Whiskers show 95% intervals from resampling whole fights.",
+        fontsize=9,
+        color=GREY,
+    )
+    save(fig, "forecast_2s")
 
     fig, axes = plt.subplots(1, 2, figsize=(10, 3.8), layout="constrained")
     for i in range(4):

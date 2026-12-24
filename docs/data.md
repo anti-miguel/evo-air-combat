@@ -1,14 +1,20 @@
 # Data and model notes
 
-Telemetry was recorded from the game through an in-game instrumentation script (not included).
+## Forecast scores
 
-## Full corpus, described but not redistributed
+[forecast_errors.npz](../reports/forecast_errors.npz) contains an anonymous fight index (`fight`) and nine arrays of distances in metres. The same row identifies the same start across methods. `challenger` is the hand-fitted model with a GRU correction. `hand_hold` and `learned_hold` keep the current controls fixed. The other keys identify decaying controls, constant velocity, constant acceleration and two turn estimates. [forecast_2s.json](../reports/forecast_2s.json) gives the pooled summaries and whole-fight bootstrap results.
 
-The flight-model export records 196 lab files, 39 held-out files, and 560,202 training frames. Consecutive usable frame pairs span 5–30 ms. Inputs include position, velocity, forward/up axes, control commands, gear, health and timestamps. File-level holdout avoids interleaving adjacent frames from the same flight across the outer train/test split. The fitting function also uses an internal 5% random-row validation subset for checkpoint selection. It is not a second independent flight-level test.
+These files let you recompute the [two-second comparison](results.md#two-second-forecast) without distributing full human trajectories. They contain no GRU weights or raw controls. The [interactive replays](fight-viewer/index.html) show six separate simulated fights from experiments 007 and 008-D.
 
-The later envelope inventory covers 697,184 usable feature rows across all 196 files, including held-out files. It defines 1st–99th percentile diagnostics; it is not the training-frame count and should not be described as a strict training-only envelope. The predictor has separate 90-fight and 91-fight reports. Raw telemetry, full trajectories, label aggregates and large checkpoints remain outside this release.
+## Flight-model data
 
-## Included sample
+The experiment 012 lab corpus had 196 files. The outer split reserved 39 files for testing. The export calls its development count `training_frames`, but each of the 560,202 samples is a transition between usable frames, 5 to 30 ms apart. Weight updates used 532,192 transitions and validation used 28,010.
+
+The trainer computed normalisation on the development pool before splitting off random rows. Neighbouring rows can share a telemetry frame, which weakens this validation check. The outer split separates files. It does not guarantee independent recording sessions.
+
+The later simulator input limits used 697,184 transitions across all 196 files, including the held-out files. The full telemetry corpus, training labels and large checkpoints are outside this release.
+
+## Packaged simulator sample
 
 | Asset | Content | Purpose |
 |---|---|---|
@@ -16,10 +22,10 @@ The later envelope inventory covers 697,184 usable feature rows across all 196 f
 | `starts.json` | Two recorded simulator starting states after the merge | Fast CPU examples without regenerating an approach |
 | `student_010.pt` and `student_010_vector.json` | Fixed final experiment-010 pilot and stored test vector | Reproduce the unsuccessful imitation pilot |
 | `plant.pt` | Frozen weights, normalisation, feature order and stored test vector | Flight-model inference |
-| `predictor_stick.pt` | Residual predictor with recorded control features | Privileged feature variant |
-| `predictor_no_stick.pt` | Predictor with control features zeroed | Default observable feature variant |
+| `predictor_stick.pt` | Earlier constant-turn residual model with recorded controls | Legacy inference example |
+| `predictor_no_stick.pt` | Earlier residual model with control features zeroed | Legacy inference example |
 
-All files are under `src/evo/assets` and included in the installed package. The sample has numerical arrays and no player identity fields. No game assets are included. The experiment-010 pilot export is included as a negative-result artifact (15% wins in its main matchup); `evo.learning.student.load_student()` loads it on CPU. The weights and numerical telemetry sample were supplied as owner-controlled project artifacts for this public release; no third-party dataset is bundled.
+The assets in this table are under `src/evo/assets` and included in the installed package. The sample has numerical arrays and no player identity fields. No game assets are included. The experiment-010 pilot export is included as a negative-result artifact (15% wins in its main matchup); `evo.learning.student.load_student()` loads it on CPU. The weights and numerical telemetry sample were supplied as owner-controlled project artifacts for this public release; no third-party dataset is bundled.
 
 The replay archive has arrays `p0`, `v0`, `M0`, `w0`, `gear`, `health`, `sticks`, `dts`, `steps`, `expected_p`, `expected_nose`, `expected_M`, `truth_p`, and `truth_nose`. A row contains at most 130 control intervals. Only the first `steps[row]` intervals are valid. Units are metres, metres per second, seconds and radians per second. It is a discontinuous set of windows, not a continuous recording or a representative accuracy benchmark.
 
@@ -35,4 +41,4 @@ Weights were repacked so normalisation and test-vector arrays are tensors and ca
 
 ## Working with your own data
 
-Supply paths explicitly to the fitting commands in `experiments/README.md`. The lab reader expects the original numerical CSV column schema and splits on time discontinuities; it does not attempt to repair unknown schemas. The predictor reader accepts fight rows with opponent and own-aircraft state, validity flags and recorded controls. Its functions expose the schema in `models/predictor.py`. Neither command searches personal folders or imports game-side tooling.
+Supply paths explicitly to the fitting commands in `experiments/README.md`. The lab reader expects the original numerical CSV column schema and splits on time discontinuities; it does not attempt to repair unknown schemas. The earlier predictor reader accepts fight rows with opponent and own-aircraft state, validity flags and recorded controls. Its functions expose the schema in `models/predictor.py`. Neither command trains the GRU used in the forecast study.

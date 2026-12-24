@@ -115,7 +115,7 @@ The revised run completed **475 updates / 7,782,400 steps**. Selected validation
 
 **Hypothesis:** real telemetry can expose and reduce simulator model error before further policy learning.
 
-The final network used 560,202 training frames. File-held-out and real-fight one-second replay medians improved substantially; full values and the worse real-fight attitude-error tail appear in `docs/results.md`.
+The development pool contained 560,202 usable transitions. Weight updates used 532,192 and validation used 28,010. File-held-out and real-fight one-second replay medians improved substantially; full values and the worse real-fight attitude-error tail appear in `docs/results.md`.
 
 The first port gate failed on **11/300** replay rows because the simulator clamped controls that the reference integrator had received raw. The original sample included pitch below −1. After a learned-plant-only correction, the CPU maximum endpoint errors were about **9.1e−13 m / 2.0e−13 degrees**, passing unchanged 0.01 m / 0.01° limits. Stored-vector and GPU numerical tolerances were tracked separately. A GPU capture allocation defect was also fixed in the source work. This release reruns the CPU checks only.
 
@@ -205,7 +205,7 @@ A small network trained on 70 logged fights (18 held out) predicted the held-out
 
 Most of the gap traced to the human's gun model. In simulation good aim turned into kills about six times less often than in the game. A refit effective hit radius (16.1 m, against 5 m) brought simulated win shares close to tolerance on the held-out half. The bot side matched once its 13 historical versions were reconstructed frame for frame.
 
-The final test, fixed in advance, used 31 fresh duels against a frozen, version-stamped bot. **The simulator failed it:** the human won 87% of the real duels, while the deciding stand-in won 44% in simulation, and 6 of 13 checks failed. Simulated stand-ins also won head-on passes, which the human never did. The full write-up is in [`docs/experiment-023.md`](docs/experiment-023.md).
+The final test, fixed in advance, used 31 fresh duels against a frozen, version-stamped bot. **The simulator failed it:** the human won 87% of the real duels, while the deciding stand-in won 44% in simulation, and 6 of 13 checks failed. Simulated stand-ins also won head-on passes, which the human never did. The [calibration report](docs/experiment-023.md) explains the failure. A later [two-second forecast study](docs/results.md#two-second-forecast) reused these recordings for a different question.
 
 **Conclusion:** the simulator is not accepted as calibrated against human play, so nothing tuned in it is claimed to transfer to fights against people.
 
