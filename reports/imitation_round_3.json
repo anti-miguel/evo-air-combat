@@ -1,0 +1,1088 @@
+{
+  "completed": true,
+  "round": 3,
+  "training_samples": 176696,
+  "held_out_samples": 20958,
+  "curves": [
+    {
+      "epoch": 1,
+      "training_loss": 0.13622399782140826,
+      "held_out_by_acquisition_round": {
+        "-2": {
+          "samples": 4063,
+          "mse": 0.026305170479906097,
+          "direction_angle_deg": 11.644873635744831,
+          "pull_absolute_error": 0.08935615977072053,
+          "throttle_absolute_error": 0.09819226801292726,
+          "gear_correct": 0.9862170809746493
+        },
+        "-1": {
+          "samples": 4027,
+          "mse": 0.02930188451729195,
+          "direction_angle_deg": 12.967826424563881,
+          "pull_absolute_error": 0.09696460380014249,
+          "throttle_absolute_error": 0.10330429152930852,
+          "gear_correct": 0.9841072758877576
+        },
+        "0": {
+          "samples": 4972,
+          "mse": 0.03233830766244368,
+          "direction_angle_deg": 14.434019081072757,
+          "pull_absolute_error": 0.10562914605113832,
+          "throttle_absolute_error": 0.11516010425595248,
+          "gear_correct": 0.9859211584875301
+        },
+        "1": {
+          "samples": 4384,
+          "mse": 0.043290651274206,
+          "direction_angle_deg": 16.897910125064154,
+          "pull_absolute_error": 0.12936577657713508,
+          "throttle_absolute_error": 0.13512859379288053,
+          "gear_correct": 0.9708029197080292
+        },
+        "2": {
+          "samples": 2958,
+          "mse": 0.047992950064798236,
+          "direction_angle_deg": 18.07669036431922,
+          "pull_absolute_error": 0.12967814973595176,
+          "throttle_absolute_error": 0.13256039983763576,
+          "gear_correct": 0.9587559161595672
+        },
+        "3": {
+          "samples": 554,
+          "mse": 0.059689910362881446,
+          "direction_angle_deg": 17.530248097994697,
+          "pull_absolute_error": 0.1595111848645262,
+          "throttle_absolute_error": 0.1540798917143784,
+          "gear_correct": 0.9530685920577617
+        }
+      }
+    },
+    {
+      "epoch": 2,
+      "training_loss": 0.13573085224598225,
+      "held_out_by_acquisition_round": {
+        "-2": {
+          "samples": 4063,
+          "mse": 0.025888746447078177,
+          "direction_angle_deg": 11.336426983025166,
+          "pull_absolute_error": 0.0902102839145759,
+          "throttle_absolute_error": 0.09693996852881329,
+          "gear_correct": 0.9869554516367216
+        },
+        "-1": {
+          "samples": 4027,
+          "mse": 0.029063359380271613,
+          "direction_angle_deg": 12.665521159905015,
+          "pull_absolute_error": 0.0980721031550826,
+          "throttle_absolute_error": 0.10264011929637301,
+          "gear_correct": 0.98361062825925
+        },
+        "0": {
+          "samples": 4972,
+          "mse": 0.03192003354226402,
+          "direction_angle_deg": 14.108627945400492,
+          "pull_absolute_error": 0.10782989339299098,
+          "throttle_absolute_error": 0.11479605769113677,
+          "gear_correct": 0.9853177795655672
+        },
+        "1": {
+          "samples": 4384,
+          "mse": 0.043255378866065154,
+          "direction_angle_deg": 16.458824993050012,
+          "pull_absolute_error": 0.13149476138344646,
+          "throttle_absolute_error": 0.13589947154052065,
+          "gear_correct": 0.9728558394160584
+        },
+        "2": {
+          "samples": 2958,
+          "mse": 0.0471854395484344,
+          "direction_angle_deg": 17.464402183960868,
+          "pull_absolute_error": 0.1326720861263417,
+          "throttle_absolute_error": 0.1340355089663492,
+          "gear_correct": 0.9590939824205544
+        },
+        "3": {
+          "samples": 554,
+          "mse": 0.05855774403371535,
+          "direction_angle_deg": 17.23901058706566,
+          "pull_absolute_error": 0.16184742442106942,
+          "throttle_absolute_error": 0.15595278068570023,
+          "gear_correct": 0.9530685920577617
+        }
+      }
+    },
+    {
+      "epoch": 3,
+      "training_loss": 0.13555321585218832,
+      "held_out_by_acquisition_round": {
+        "-2": {
+          "samples": 4063,
+          "mse": 0.025913708865525187,
+          "direction_angle_deg": 11.726109791294917,
+          "pull_absolute_error": 0.08448313798277712,
+          "throttle_absolute_error": 0.0891733904234623,
+          "gear_correct": 0.9862170809746493
+        },
+        "-1": {
+          "samples": 4027,
+          "mse": 0.028680868827034113,
+          "direction_angle_deg": 13.003466954502422,
+          "pull_absolute_error": 0.0901405792956261,
+          "throttle_absolute_error": 0.09027990242195745,
+          "gear_correct": 0.9851005711447728
+        },
+        "0": {
+          "samples": 4972,
+          "mse": 0.0313511051789034,
+          "direction_angle_deg": 14.080751426739743,
+          "pull_absolute_error": 0.09845567996331213,
+          "throttle_absolute_error": 0.1010511448953004,
+          "gear_correct": 0.9863234111021721
+        },
+        "1": {
+          "samples": 4384,
+          "mse": 0.042417533586930185,
+          "direction_angle_deg": 16.493061149207346,
+          "pull_absolute_error": 0.12362328672061001,
+          "throttle_absolute_error": 0.1229274795003181,
+          "gear_correct": 0.9714872262773723
+        },
+        "2": {
+          "samples": 2958,
+          "mse": 0.047372852898554835,
+          "direction_angle_deg": 17.916779740586968,
+          "pull_absolute_error": 0.12527487614897959,
+          "throttle_absolute_error": 0.12269561334265656,
+          "gear_correct": 0.9584178498985801
+        },
+        "3": {
+          "samples": 554,
+          "mse": 0.059889442653862576,
+          "direction_angle_deg": 17.416639858204537,
+          "pull_absolute_error": 0.15670723174883572,
+          "throttle_absolute_error": 0.1461114298135365,
+          "gear_correct": 0.9530685920577617
+        }
+      }
+    },
+    {
+      "epoch": 4,
+      "training_loss": 0.13544351375715047,
+      "held_out_by_acquisition_round": {
+        "-2": {
+          "samples": 4063,
+          "mse": 0.025595135718158628,
+          "direction_angle_deg": 11.326364759914165,
+          "pull_absolute_error": 0.08442738782059755,
+          "throttle_absolute_error": 0.0881706968246937,
+          "gear_correct": 0.9867093280826975
+        },
+        "-1": {
+          "samples": 4027,
+          "mse": 0.02841068161612176,
+          "direction_angle_deg": 12.588449232330209,
+          "pull_absolute_error": 0.09087242143515886,
+          "throttle_absolute_error": 0.09109585735736901,
+          "gear_correct": 0.9843555997020115
+        },
+        "0": {
+          "samples": 4972,
+          "mse": 0.0312631699501605,
+          "direction_angle_deg": 14.013028231534092,
+          "pull_absolute_error": 0.09920754666685194,
+          "throttle_absolute_error": 0.10137987865714997,
+          "gear_correct": 0.9859211584875301
+        },
+        "1": {
+          "samples": 4384,
+          "mse": 0.042597350140992744,
+          "direction_angle_deg": 16.323525978700957,
+          "pull_absolute_error": 0.12553755036235725,
+          "throttle_absolute_error": 0.12500138352387144,
+          "gear_correct": 0.9719434306569343
+        },
+        "2": {
+          "samples": 2958,
+          "mse": 0.04724260434719902,
+          "direction_angle_deg": 17.520325573656187,
+          "pull_absolute_error": 0.12860485796512502,
+          "throttle_absolute_error": 0.12553121142487336,
+          "gear_correct": 0.9584178498985801
+        },
+        "3": {
+          "samples": 554,
+          "mse": 0.059883755749421,
+          "direction_angle_deg": 17.203543873039823,
+          "pull_absolute_error": 0.15876936654321552,
+          "throttle_absolute_error": 0.14916409998594207,
+          "gear_correct": 0.9530685920577617
+        }
+      }
+    },
+    {
+      "epoch": 5,
+      "training_loss": 0.13511958580062536,
+      "held_out_by_acquisition_round": {
+        "-2": {
+          "samples": 4063,
+          "mse": 0.025984294568593063,
+          "direction_angle_deg": 11.510640637498462,
+          "pull_absolute_error": 0.08344885271932878,
+          "throttle_absolute_error": 0.08929152492229321,
+          "gear_correct": 0.9869554516367216
+        },
+        "-1": {
+          "samples": 4027,
+          "mse": 0.028538460067818176,
+          "direction_angle_deg": 12.910500969044884,
+          "pull_absolute_error": 0.08724477600749385,
+          "throttle_absolute_error": 0.09062211401621817,
+          "gear_correct": 0.9838589520735038
+        },
+        "0": {
+          "samples": 4972,
+          "mse": 0.03135538846853752,
+          "direction_angle_deg": 14.191602858821902,
+          "pull_absolute_error": 0.09581799250117062,
+          "throttle_absolute_error": 0.10121998668004693,
+          "gear_correct": 0.9859211584875301
+        },
+        "1": {
+          "samples": 4384,
+          "mse": 0.042484956936244545,
+          "direction_angle_deg": 16.68054154667541,
+          "pull_absolute_error": 0.12121333170981302,
+          "throttle_absolute_error": 0.12263070318820703,
+          "gear_correct": 0.9714872262773723
+        },
+        "2": {
+          "samples": 2958,
+          "mse": 0.04722502143541005,
+          "direction_angle_deg": 17.68484928319388,
+          "pull_absolute_error": 0.12355446702648934,
+          "throttle_absolute_error": 0.12289539747257504,
+          "gear_correct": 0.9584178498985801
+        },
+        "3": {
+          "samples": 554,
+          "mse": 0.05970389031492416,
+          "direction_angle_deg": 17.37473635897309,
+          "pull_absolute_error": 0.15600197151679854,
+          "throttle_absolute_error": 0.1465735745343921,
+          "gear_correct": 0.9530685920577617
+        }
+      }
+    },
+    {
+      "epoch": 6,
+      "training_loss": 0.1347916272220127,
+      "held_out_by_acquisition_round": {
+        "-2": {
+          "samples": 4063,
+          "mse": 0.025995438477909687,
+          "direction_angle_deg": 11.449259009468065,
+          "pull_absolute_error": 0.0843393211730912,
+          "throttle_absolute_error": 0.08949330297268701,
+          "gear_correct": 0.985724833866601
+        },
+        "-1": {
+          "samples": 4027,
+          "mse": 0.028420154038591897,
+          "direction_angle_deg": 12.775268403122672,
+          "pull_absolute_error": 0.0886343412965292,
+          "throttle_absolute_error": 0.08856314656039992,
+          "gear_correct": 0.9846039235162652
+        },
+        "0": {
+          "samples": 4972,
+          "mse": 0.031302727000639505,
+          "direction_angle_deg": 14.131394304197254,
+          "pull_absolute_error": 0.09771945259787819,
+          "throttle_absolute_error": 0.0992322186740866,
+          "gear_correct": 0.9861222847948512
+        },
+        "1": {
+          "samples": 4384,
+          "mse": 0.04260379595369318,
+          "direction_angle_deg": 16.43038494917598,
+          "pull_absolute_error": 0.12302965230315271,
+          "throttle_absolute_error": 0.12228807480665889,
+          "gear_correct": 0.9714872262773723
+        },
+        "2": {
+          "samples": 2958,
+          "mse": 0.047014734286505114,
+          "direction_angle_deg": 17.571807716890635,
+          "pull_absolute_error": 0.12548317951153387,
+          "throttle_absolute_error": 0.12312569144289585,
+          "gear_correct": 0.9580797836375929
+        },
+        "3": {
+          "samples": 554,
+          "mse": 0.05976606721213148,
+          "direction_angle_deg": 17.470053331946637,
+          "pull_absolute_error": 0.15795980033461368,
+          "throttle_absolute_error": 0.14727092908177566,
+          "gear_correct": 0.9530685920577617
+        }
+      }
+    },
+    {
+      "epoch": 7,
+      "training_loss": 0.1345433039766043,
+      "held_out_by_acquisition_round": {
+        "-2": {
+          "samples": 4063,
+          "mse": 0.02594213081978091,
+          "direction_angle_deg": 11.489792842803963,
+          "pull_absolute_error": 0.0852817570139204,
+          "throttle_absolute_error": 0.0899021083898448,
+          "gear_correct": 0.9859709574206251
+        },
+        "-1": {
+          "samples": 4027,
+          "mse": 0.028356291565545474,
+          "direction_angle_deg": 12.639216538366028,
+          "pull_absolute_error": 0.08979360572392454,
+          "throttle_absolute_error": 0.09121819385559825,
+          "gear_correct": 0.9843555997020115
+        },
+        "0": {
+          "samples": 4972,
+          "mse": 0.03128316789589768,
+          "direction_angle_deg": 14.066433453118714,
+          "pull_absolute_error": 0.09810448460107069,
+          "throttle_absolute_error": 0.10142763142420799,
+          "gear_correct": 0.9859211584875301
+        },
+        "1": {
+          "samples": 4384,
+          "mse": 0.042490587046329124,
+          "direction_angle_deg": 16.34601832480326,
+          "pull_absolute_error": 0.1234106425821346,
+          "throttle_absolute_error": 0.12423784628401707,
+          "gear_correct": 0.9726277372262774
+        },
+        "2": {
+          "samples": 2958,
+          "mse": 0.0469077107968203,
+          "direction_angle_deg": 17.440802748901284,
+          "pull_absolute_error": 0.12594213608231716,
+          "throttle_absolute_error": 0.12433279294110054,
+          "gear_correct": 0.9584178498985801
+        },
+        "3": {
+          "samples": 554,
+          "mse": 0.05920519340877498,
+          "direction_angle_deg": 17.16072771093045,
+          "pull_absolute_error": 0.15787313475075182,
+          "throttle_absolute_error": 0.1474636057223654,
+          "gear_correct": 0.9530685920577617
+        }
+      }
+    },
+    {
+      "epoch": 8,
+      "training_loss": 0.1342526307378364,
+      "held_out_by_acquisition_round": {
+        "-2": {
+          "samples": 4063,
+          "mse": 0.02584300641774574,
+          "direction_angle_deg": 11.302334904934778,
+          "pull_absolute_error": 0.08601634020644575,
+          "throttle_absolute_error": 0.09056386682396302,
+          "gear_correct": 0.9842480925424563
+        },
+        "-1": {
+          "samples": 4027,
+          "mse": 0.028326087698122098,
+          "direction_angle_deg": 12.612739617930531,
+          "pull_absolute_error": 0.09103710704090165,
+          "throttle_absolute_error": 0.09186270244665645,
+          "gear_correct": 0.984852247330519
+        },
+        "0": {
+          "samples": 4972,
+          "mse": 0.031079456719629053,
+          "direction_angle_deg": 13.929292809263124,
+          "pull_absolute_error": 0.09874159121647633,
+          "throttle_absolute_error": 0.10133039884191315,
+          "gear_correct": 0.9867256637168141
+        },
+        "1": {
+          "samples": 4384,
+          "mse": 0.042561156634431684,
+          "direction_angle_deg": 16.382058136654596,
+          "pull_absolute_error": 0.1246621495615827,
+          "throttle_absolute_error": 0.12429353007434929,
+          "gear_correct": 0.9717153284671532
+        },
+        "2": {
+          "samples": 2958,
+          "mse": 0.04655541242821302,
+          "direction_angle_deg": 17.326862533806626,
+          "pull_absolute_error": 0.12689024697613926,
+          "throttle_absolute_error": 0.12502392890728994,
+          "gear_correct": 0.9584178498985801
+        },
+        "3": {
+          "samples": 554,
+          "mse": 0.05884013475601423,
+          "direction_angle_deg": 17.16918747003328,
+          "pull_absolute_error": 0.1564989640824631,
+          "throttle_absolute_error": 0.14513820345221012,
+          "gear_correct": 0.9530685920577617
+        }
+      }
+    },
+    {
+      "epoch": 9,
+      "training_loss": 0.1340690145425304,
+      "held_out_by_acquisition_round": {
+        "-2": {
+          "samples": 4063,
+          "mse": 0.025654847278673894,
+          "direction_angle_deg": 11.27182964500523,
+          "pull_absolute_error": 0.08148763920912859,
+          "throttle_absolute_error": 0.08565040060724498,
+          "gear_correct": 0.985724833866601
+        },
+        "-1": {
+          "samples": 4027,
+          "mse": 0.02824187360616988,
+          "direction_angle_deg": 12.547390562919047,
+          "pull_absolute_error": 0.08552909246709467,
+          "throttle_absolute_error": 0.0860691359477094,
+          "gear_correct": 0.9843555997020115
+        },
+        "0": {
+          "samples": 4972,
+          "mse": 0.031062819965765157,
+          "direction_angle_deg": 13.84600393060514,
+          "pull_absolute_error": 0.09302683943044919,
+          "throttle_absolute_error": 0.09577629015700816,
+          "gear_correct": 0.9857200321802092
+        },
+        "1": {
+          "samples": 4384,
+          "mse": 0.0423213425670227,
+          "direction_angle_deg": 16.244843977211165,
+          "pull_absolute_error": 0.11907221191990984,
+          "throttle_absolute_error": 0.11855743923326478,
+          "gear_correct": 0.9717153284671532
+        },
+        "2": {
+          "samples": 2958,
+          "mse": 0.046728356702957226,
+          "direction_angle_deg": 17.329204071849645,
+          "pull_absolute_error": 0.12210386455502359,
+          "throttle_absolute_error": 0.11986748732127718,
+          "gear_correct": 0.9584178498985801
+        },
+        "3": {
+          "samples": 554,
+          "mse": 0.06025324759177783,
+          "direction_angle_deg": 17.0757409932381,
+          "pull_absolute_error": 0.15600109272485174,
+          "throttle_absolute_error": 0.14607460662346025,
+          "gear_correct": 0.9530685920577617
+        }
+      }
+    },
+    {
+      "epoch": 10,
+      "training_loss": 0.13400444947275897,
+      "held_out_by_acquisition_round": {
+        "-2": {
+          "samples": 4063,
+          "mse": 0.026334316381937527,
+          "direction_angle_deg": 11.601929281780704,
+          "pull_absolute_error": 0.07798830370817342,
+          "throttle_absolute_error": 0.08482399428093225,
+          "gear_correct": 0.9849864632045287
+        },
+        "-1": {
+          "samples": 4027,
+          "mse": 0.0287862048764915,
+          "direction_angle_deg": 12.892918478977837,
+          "pull_absolute_error": 0.0795031425110424,
+          "throttle_absolute_error": 0.08507118291407269,
+          "gear_correct": 0.9858455425875341
+        },
+        "0": {
+          "samples": 4972,
+          "mse": 0.03185513078842735,
+          "direction_angle_deg": 14.340050474060991,
+          "pull_absolute_error": 0.08678915264715807,
+          "throttle_absolute_error": 0.09376275299636952,
+          "gear_correct": 0.9867256637168141
+        },
+        "1": {
+          "samples": 4384,
+          "mse": 0.042903528569171026,
+          "direction_angle_deg": 16.605918271698222,
+          "pull_absolute_error": 0.11413447439235493,
+          "throttle_absolute_error": 0.11831431754314116,
+          "gear_correct": 0.9723996350364964
+        },
+        "2": {
+          "samples": 2958,
+          "mse": 0.0473851591217671,
+          "direction_angle_deg": 17.555523421653145,
+          "pull_absolute_error": 0.11888985185706995,
+          "throttle_absolute_error": 0.11988032678239163,
+          "gear_correct": 0.9584178498985801
+        },
+        "3": {
+          "samples": 554,
+          "mse": 0.060723984634187676,
+          "direction_angle_deg": 17.772993948485446,
+          "pull_absolute_error": 0.15567154574480296,
+          "throttle_absolute_error": 0.14414789013914253,
+          "gear_correct": 0.9530685920577617
+        }
+      }
+    },
+    {
+      "epoch": 11,
+      "training_loss": 0.13372300661111605,
+      "held_out_by_acquisition_round": {
+        "-2": {
+          "samples": 4063,
+          "mse": 0.025553278717616496,
+          "direction_angle_deg": 11.304660460058763,
+          "pull_absolute_error": 0.08357503723399909,
+          "throttle_absolute_error": 0.09020252870920695,
+          "gear_correct": 0.985724833866601
+        },
+        "-1": {
+          "samples": 4027,
+          "mse": 0.02848829364074292,
+          "direction_angle_deg": 12.765517207094302,
+          "pull_absolute_error": 0.08862161079825435,
+          "throttle_absolute_error": 0.09336765214471507,
+          "gear_correct": 0.9838589520735038
+        },
+        "0": {
+          "samples": 4972,
+          "mse": 0.031186049394998833,
+          "direction_angle_deg": 14.04958391995173,
+          "pull_absolute_error": 0.09678387200746053,
+          "throttle_absolute_error": 0.10334206778295368,
+          "gear_correct": 0.9851166532582462
+        },
+        "1": {
+          "samples": 4384,
+          "mse": 0.04229473015361459,
+          "direction_angle_deg": 16.420342661168455,
+          "pull_absolute_error": 0.123408721311249,
+          "throttle_absolute_error": 0.1276514164722749,
+          "gear_correct": 0.9723996350364964
+        },
+        "2": {
+          "samples": 2958,
+          "mse": 0.04662557007232335,
+          "direction_angle_deg": 17.384054662409145,
+          "pull_absolute_error": 0.12657871078687233,
+          "throttle_absolute_error": 0.12829568565012717,
+          "gear_correct": 0.9587559161595672
+        },
+        "3": {
+          "samples": 554,
+          "mse": 0.05939654021486909,
+          "direction_angle_deg": 17.163004851083034,
+          "pull_absolute_error": 0.16014139402644298,
+          "throttle_absolute_error": 0.1515104813696245,
+          "gear_correct": 0.9530685920577617
+        }
+      }
+    },
+    {
+      "epoch": 12,
+      "training_loss": 0.13345136552105916,
+      "held_out_by_acquisition_round": {
+        "-2": {
+          "samples": 4063,
+          "mse": 0.02566111128416931,
+          "direction_angle_deg": 11.481863890790365,
+          "pull_absolute_error": 0.07935824759218336,
+          "throttle_absolute_error": 0.08489472156611974,
+          "gear_correct": 0.9864632045286734
+        },
+        "-1": {
+          "samples": 4027,
+          "mse": 0.028338425126928593,
+          "direction_angle_deg": 12.860620377879004,
+          "pull_absolute_error": 0.08289758129512995,
+          "throttle_absolute_error": 0.08585320532632756,
+          "gear_correct": 0.9831139806307425
+        },
+        "0": {
+          "samples": 4972,
+          "mse": 0.03120621003672085,
+          "direction_angle_deg": 14.114260562273733,
+          "pull_absolute_error": 0.09107737568051989,
+          "throttle_absolute_error": 0.09576387551170343,
+          "gear_correct": 0.9857200321802092
+        },
+        "1": {
+          "samples": 4384,
+          "mse": 0.042425142750687844,
+          "direction_angle_deg": 16.52235635353701,
+          "pull_absolute_error": 0.11895456366295362,
+          "throttle_absolute_error": 0.12048198445870058,
+          "gear_correct": 0.9717153284671532
+        },
+        "2": {
+          "samples": 2958,
+          "mse": 0.04697060438680278,
+          "direction_angle_deg": 17.56928740650355,
+          "pull_absolute_error": 0.1225231407944458,
+          "throttle_absolute_error": 0.12182325991204335,
+          "gear_correct": 0.9590939824205544
+        },
+        "3": {
+          "samples": 554,
+          "mse": 0.06147258435560908,
+          "direction_angle_deg": 17.569497669646886,
+          "pull_absolute_error": 0.15869589747074278,
+          "throttle_absolute_error": 0.1482265787434492,
+          "gear_correct": 0.9530685920577617
+        }
+      }
+    },
+    {
+      "epoch": 13,
+      "training_loss": 0.13351100926763654,
+      "held_out_by_acquisition_round": {
+        "-2": {
+          "samples": 4063,
+          "mse": 0.025792224270800725,
+          "direction_angle_deg": 11.46216174836174,
+          "pull_absolute_error": 0.08387766112079474,
+          "throttle_absolute_error": 0.08759810353569465,
+          "gear_correct": 0.985724833866601
+        },
+        "-1": {
+          "samples": 4027,
+          "mse": 0.02851104609684906,
+          "direction_angle_deg": 12.821008243186615,
+          "pull_absolute_error": 0.08891211984055138,
+          "throttle_absolute_error": 0.08879884123535763,
+          "gear_correct": 0.9843555997020115
+        },
+        "0": {
+          "samples": 4972,
+          "mse": 0.03128321870430189,
+          "direction_angle_deg": 14.237353987014783,
+          "pull_absolute_error": 0.0964073264013829,
+          "throttle_absolute_error": 0.09826686779338319,
+          "gear_correct": 0.9857200321802092
+        },
+        "1": {
+          "samples": 4384,
+          "mse": 0.04242802753935765,
+          "direction_angle_deg": 16.599308654339644,
+          "pull_absolute_error": 0.12269452627557907,
+          "throttle_absolute_error": 0.12133167781969056,
+          "gear_correct": 0.9717153284671532
+        },
+        "2": {
+          "samples": 2958,
+          "mse": 0.04688433176404,
+          "direction_angle_deg": 17.420941686211123,
+          "pull_absolute_error": 0.12480419305952277,
+          "throttle_absolute_error": 0.12187817324005808,
+          "gear_correct": 0.9584178498985801
+        },
+        "3": {
+          "samples": 554,
+          "mse": 0.058717381182237655,
+          "direction_angle_deg": 17.245257105637975,
+          "pull_absolute_error": 0.1570654612585956,
+          "throttle_absolute_error": 0.1455446115900033,
+          "gear_correct": 0.9530685920577617
+        }
+      }
+    },
+    {
+      "epoch": 14,
+      "training_loss": 0.13302397052971435,
+      "held_out_by_acquisition_round": {
+        "-2": {
+          "samples": 4063,
+          "mse": 0.02537007344629475,
+          "direction_angle_deg": 11.055069303970281,
+          "pull_absolute_error": 0.08655870509446914,
+          "throttle_absolute_error": 0.09102750135530194,
+          "gear_correct": 0.9862170809746493
+        },
+        "-1": {
+          "samples": 4027,
+          "mse": 0.028413862211993768,
+          "direction_angle_deg": 12.601395899941023,
+          "pull_absolute_error": 0.09220004028441564,
+          "throttle_absolute_error": 0.09393282696837849,
+          "gear_correct": 0.9841072758877576
+        },
+        "0": {
+          "samples": 4972,
+          "mse": 0.031247047361283177,
+          "direction_angle_deg": 14.030339628481999,
+          "pull_absolute_error": 0.10018517485762064,
+          "throttle_absolute_error": 0.10483085773495639,
+          "gear_correct": 0.9861222847948512
+        },
+        "1": {
+          "samples": 4384,
+          "mse": 0.04229918421402465,
+          "direction_angle_deg": 16.369258462947652,
+          "pull_absolute_error": 0.12548324400491087,
+          "throttle_absolute_error": 0.1256474595870415,
+          "gear_correct": 0.9719434306569343
+        },
+        "2": {
+          "samples": 2958,
+          "mse": 0.04674606017158836,
+          "direction_angle_deg": 17.387394882521974,
+          "pull_absolute_error": 0.12827143304810643,
+          "throttle_absolute_error": 0.125045897591509,
+          "gear_correct": 0.9584178498985801
+        },
+        "3": {
+          "samples": 554,
+          "mse": 0.0585949307959863,
+          "direction_angle_deg": 17.33973225617667,
+          "pull_absolute_error": 0.15805903238509966,
+          "throttle_absolute_error": 0.14816975851781963,
+          "gear_correct": 0.9530685920577617
+        }
+      }
+    },
+    {
+      "epoch": 15,
+      "training_loss": 0.1330058412009833,
+      "held_out_by_acquisition_round": {
+        "-2": {
+          "samples": 4063,
+          "mse": 0.02587038326440936,
+          "direction_angle_deg": 11.346192367670133,
+          "pull_absolute_error": 0.0804955240484825,
+          "throttle_absolute_error": 0.08561817613282932,
+          "gear_correct": 0.9854787103125769
+        },
+        "-1": {
+          "samples": 4027,
+          "mse": 0.0283961157171786,
+          "direction_angle_deg": 12.642193271588651,
+          "pull_absolute_error": 0.08555259069912126,
+          "throttle_absolute_error": 0.08685842020978755,
+          "gear_correct": 0.984852247330519
+        },
+        "0": {
+          "samples": 4972,
+          "mse": 0.031040287423018766,
+          "direction_angle_deg": 13.923784619651297,
+          "pull_absolute_error": 0.09333046539503052,
+          "throttle_absolute_error": 0.09631032015370057,
+          "gear_correct": 0.9861222847948512
+        },
+        "1": {
+          "samples": 4384,
+          "mse": 0.04249625992927238,
+          "direction_angle_deg": 16.354897714879392,
+          "pull_absolute_error": 0.12234202701679982,
+          "throttle_absolute_error": 0.12191011087737814,
+          "gear_correct": 0.9723996350364964
+        },
+        "2": {
+          "samples": 2958,
+          "mse": 0.046873851844875934,
+          "direction_angle_deg": 17.361547835055358,
+          "pull_absolute_error": 0.12689821812008747,
+          "throttle_absolute_error": 0.12328271562783923,
+          "gear_correct": 0.9584178498985801
+        },
+        "3": {
+          "samples": 554,
+          "mse": 0.060322231213000704,
+          "direction_angle_deg": 17.300855065080665,
+          "pull_absolute_error": 0.1588729710355132,
+          "throttle_absolute_error": 0.14672918181987446,
+          "gear_correct": 0.9530685920577617
+        }
+      }
+    },
+    {
+      "epoch": 16,
+      "training_loss": 0.13284994872301167,
+      "held_out_by_acquisition_round": {
+        "-2": {
+          "samples": 4063,
+          "mse": 0.025538876176855994,
+          "direction_angle_deg": 11.343489695499015,
+          "pull_absolute_error": 0.08367057460415929,
+          "throttle_absolute_error": 0.08666361724981204,
+          "gear_correct": 0.9862170809746493
+        },
+        "-1": {
+          "samples": 4027,
+          "mse": 0.02826279214543328,
+          "direction_angle_deg": 12.588827416889123,
+          "pull_absolute_error": 0.08921653969222154,
+          "throttle_absolute_error": 0.08787440756340018,
+          "gear_correct": 0.9846039235162652
+        },
+        "0": {
+          "samples": 4972,
+          "mse": 0.031098360065385782,
+          "direction_angle_deg": 14.040374338483005,
+          "pull_absolute_error": 0.09678480419916964,
+          "throttle_absolute_error": 0.09778499986889472,
+          "gear_correct": 0.9851166532582462
+        },
+        "1": {
+          "samples": 4384,
+          "mse": 0.04216102991987319,
+          "direction_angle_deg": 16.27008858562386,
+          "pull_absolute_error": 0.12407268224841486,
+          "throttle_absolute_error": 0.1216977904312802,
+          "gear_correct": 0.9719434306569343
+        },
+        "2": {
+          "samples": 2958,
+          "mse": 0.04646030806654849,
+          "direction_angle_deg": 17.26741420908342,
+          "pull_absolute_error": 0.12730309445766116,
+          "throttle_absolute_error": 0.1226029863544539,
+          "gear_correct": 0.9584178498985801
+        },
+        "3": {
+          "samples": 554,
+          "mse": 0.059293655591213315,
+          "direction_angle_deg": 17.209596929997744,
+          "pull_absolute_error": 0.15903801694243394,
+          "throttle_absolute_error": 0.1477119432029311,
+          "gear_correct": 0.9530685920577617
+        }
+      }
+    },
+    {
+      "epoch": 17,
+      "training_loss": 0.1326571507562835,
+      "held_out_by_acquisition_round": {
+        "-2": {
+          "samples": 4063,
+          "mse": 0.02656741851976051,
+          "direction_angle_deg": 11.739343979779411,
+          "pull_absolute_error": 0.08297558239226326,
+          "throttle_absolute_error": 0.08811380591499315,
+          "gear_correct": 0.9844942160964805
+        },
+        "-1": {
+          "samples": 4027,
+          "mse": 0.028429862347701836,
+          "direction_angle_deg": 12.841387771216166,
+          "pull_absolute_error": 0.08665033685737726,
+          "throttle_absolute_error": 0.08767281497475052,
+          "gear_correct": 0.9858455425875341
+        },
+        "0": {
+          "samples": 4972,
+          "mse": 0.031192782094472852,
+          "direction_angle_deg": 14.00563428637872,
+          "pull_absolute_error": 0.09512454928262332,
+          "throttle_absolute_error": 0.0979652803747863,
+          "gear_correct": 0.9857200321802092
+        },
+        "1": {
+          "samples": 4384,
+          "mse": 0.04236620933796367,
+          "direction_angle_deg": 16.23395009284472,
+          "pull_absolute_error": 0.12193183394244117,
+          "throttle_absolute_error": 0.12155047298347862,
+          "gear_correct": 0.9723996350364964
+        },
+        "2": {
+          "samples": 2958,
+          "mse": 0.04688706969876318,
+          "direction_angle_deg": 17.485482299061864,
+          "pull_absolute_error": 0.12474541860790653,
+          "throttle_absolute_error": 0.12211934644842244,
+          "gear_correct": 0.9584178498985801
+        },
+        "3": {
+          "samples": 554,
+          "mse": 0.06164894382123052,
+          "direction_angle_deg": 17.289636935568026,
+          "pull_absolute_error": 0.1590261356064559,
+          "throttle_absolute_error": 0.1478348578787022,
+          "gear_correct": 0.9530685920577617
+        }
+      }
+    },
+    {
+      "epoch": 18,
+      "training_loss": 0.1324181616806901,
+      "held_out_by_acquisition_round": {
+        "-2": {
+          "samples": 4063,
+          "mse": 0.02566617022289333,
+          "direction_angle_deg": 11.359031292302486,
+          "pull_absolute_error": 0.08468073892558176,
+          "throttle_absolute_error": 0.08834110666547772,
+          "gear_correct": 0.9854787103125769
+        },
+        "-1": {
+          "samples": 4027,
+          "mse": 0.028346151970132634,
+          "direction_angle_deg": 12.650227905000621,
+          "pull_absolute_error": 0.09060502508185714,
+          "throttle_absolute_error": 0.08960412600687546,
+          "gear_correct": 0.9838589520735038
+        },
+        "0": {
+          "samples": 4972,
+          "mse": 0.03101384685594328,
+          "direction_angle_deg": 13.999577222288567,
+          "pull_absolute_error": 0.09902409747638534,
+          "throttle_absolute_error": 0.09991163988796244,
+          "gear_correct": 0.9857200321802092
+        },
+        "1": {
+          "samples": 4384,
+          "mse": 0.04239282577577298,
+          "direction_angle_deg": 16.32474812974025,
+          "pull_absolute_error": 0.1252213342346414,
+          "throttle_absolute_error": 0.12345243892530455,
+          "gear_correct": 0.9714872262773723
+        },
+        "2": {
+          "samples": 2958,
+          "mse": 0.046292646918408044,
+          "direction_angle_deg": 17.31264938963193,
+          "pull_absolute_error": 0.12731799215300008,
+          "throttle_absolute_error": 0.12428041242763269,
+          "gear_correct": 0.9584178498985801
+        },
+        "3": {
+          "samples": 554,
+          "mse": 0.059437473677771184,
+          "direction_angle_deg": 17.205664459118346,
+          "pull_absolute_error": 0.15908615597749015,
+          "throttle_absolute_error": 0.14872239212697164,
+          "gear_correct": 0.9530685920577617
+        }
+      }
+    },
+    {
+      "epoch": 19,
+      "training_loss": 0.1323998242430448,
+      "held_out_by_acquisition_round": {
+        "-2": {
+          "samples": 4063,
+          "mse": 0.025491539883094265,
+          "direction_angle_deg": 11.211756629953237,
+          "pull_absolute_error": 0.08623448399349648,
+          "throttle_absolute_error": 0.09316499932129747,
+          "gear_correct": 0.985724833866601
+        },
+        "-1": {
+          "samples": 4027,
+          "mse": 0.028590367246175894,
+          "direction_angle_deg": 12.645063181920474,
+          "pull_absolute_error": 0.09265400631006818,
+          "throttle_absolute_error": 0.09704810560030827,
+          "gear_correct": 0.9831139806307425
+        },
+        "0": {
+          "samples": 4972,
+          "mse": 0.03134682577639842,
+          "direction_angle_deg": 14.069142078451831,
+          "pull_absolute_error": 0.10197310858164117,
+          "throttle_absolute_error": 0.10857114768853038,
+          "gear_correct": 0.9859211584875301
+        },
+        "1": {
+          "samples": 4384,
+          "mse": 0.04254305601990136,
+          "direction_angle_deg": 16.302256229150036,
+          "pull_absolute_error": 0.12639878440077287,
+          "throttle_absolute_error": 0.1304084436736838,
+          "gear_correct": 0.9719434306569343
+        },
+        "2": {
+          "samples": 2958,
+          "mse": 0.046298847748489295,
+          "direction_angle_deg": 17.235053443521807,
+          "pull_absolute_error": 0.12783678324340242,
+          "throttle_absolute_error": 0.12950183024996434,
+          "gear_correct": 0.9584178498985801
+        },
+        "3": {
+          "samples": 554,
+          "mse": 0.05807255825787675,
+          "direction_angle_deg": 17.211944469906364,
+          "pull_absolute_error": 0.15950066948625585,
+          "throttle_absolute_error": 0.15211828004582265,
+          "gear_correct": 0.9530685920577617
+        }
+      }
+    },
+    {
+      "epoch": 20,
+      "training_loss": 0.13220812401228257,
+      "held_out_by_acquisition_round": {
+        "-2": {
+          "samples": 4063,
+          "mse": 0.025950080571857076,
+          "direction_angle_deg": 11.757691481240771,
+          "pull_absolute_error": 0.07985800955056734,
+          "throttle_absolute_error": 0.08630406583672875,
+          "gear_correct": 0.9854787103125769
+        },
+        "-1": {
+          "samples": 4027,
+          "mse": 0.028732548559166404,
+          "direction_angle_deg": 12.99963357687174,
+          "pull_absolute_error": 0.08364545709890854,
+          "throttle_absolute_error": 0.08768837405162856,
+          "gear_correct": 0.9846039235162652
+        },
+        "0": {
+          "samples": 4972,
+          "mse": 0.03160842417268051,
+          "direction_angle_deg": 14.41990282299628,
+          "pull_absolute_error": 0.09232401675211262,
+          "throttle_absolute_error": 0.0979444407112447,
+          "gear_correct": 0.9847144006436042
+        },
+        "1": {
+          "samples": 4384,
+          "mse": 0.04267822961955175,
+          "direction_angle_deg": 16.588811609866845,
+          "pull_absolute_error": 0.11889594662798582,
+          "throttle_absolute_error": 0.12167496924852803,
+          "gear_correct": 0.9717153284671532
+        },
+        "2": {
+          "samples": 2958,
+          "mse": 0.04709490460669213,
+          "direction_angle_deg": 17.48172296262255,
+          "pull_absolute_error": 0.12235427402498918,
+          "throttle_absolute_error": 0.12201826599822647,
+          "gear_correct": 0.9584178498985801
+        },
+        "3": {
+          "samples": 554,
+          "mse": 0.06011391113703862,
+          "direction_angle_deg": 17.710183264116086,
+          "pull_absolute_error": 0.1578807710310182,
+          "throttle_absolute_error": 0.1489236466721077,
+          "gear_correct": 0.9530685920577617
+        }
+      }
+    }
+  ]
+}

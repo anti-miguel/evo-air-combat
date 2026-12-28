@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
+outputs/
+*.pt
+*.pth
+*.ckpt
+!src/evo/assets/plant.pt
+!src/evo/assets/student_010.pt
+!src/evo/assets/predictor_stick.pt
+!src/evo/assets/predictor_no_stick.pt

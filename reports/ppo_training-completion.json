@@ -1,0 +1,30 @@
+{
+  "completed_updates": 475,
+  "canonical_completed_steps": 7782400,
+  "environment_steps_executed": 7782400,
+  "partial_rollout_or_update_excluded": false,
+  "early_regression_stop": false,
+  "consecutive_low_validations": 0,
+  "budget": {
+    "closed_s": 14423.106081900012,
+    "intervals": [
+      {
+        "interrupted": false,
+        "charged_s": 14423.106081900012
+      }
+    ],
+    "open_started_utc": null,
+    "open_elapsed_s": 0.0,
+    "total_charged_s": 14423.106081900012
+  },
+  "crash_exploit_stop": true,
+  "consecutive_crash_validations": 2,
+  "selected_update": 475,
+  "num_envs": 128,
+  "episodes_started_by_opponent": {
+    "D-GTA2": 10497,
+    "D-GTA": 2226,
+    "D-B1": 2240
+  },
+  "training_seeds_consumed_through": 134014962
+}

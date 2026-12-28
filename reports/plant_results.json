@@ -1,0 +1,79 @@
+{
+  "features": [
+    "vF/60",
+    "vR/60",
+    "vU/60",
+    "speed/60",
+    "wF",
+    "wR",
+    "wU",
+    "gF",
+    "gR",
+    "gU",
+    "z/1000",
+    "yaw",
+    "pitch",
+    "roll",
+    "throttle",
+    "gear_down",
+    "health/1000",
+    "dt*60"
+  ],
+  "outputs": [
+    "aF",
+    "aR",
+    "aU (body-frame acceleration, m/s^2)",
+    "wF",
+    "wR",
+    "wU (next body rate, rad/s)"
+  ],
+  "integration": "v += M^T a dt; M <- Rot(w dt) @ M (rows F,R,U; Rot from rotation vector); p += (v_old+v_new)/2 dt; w <- predicted w",
+  "gear_down": "1 deployed, 0.5 moving, 0 retracted",
+  "frame": "world z up; F forward, R right, U up; stick +roll right wing down, +pitch nose up, +yaw nose right",
+  "results": {
+    "training_frames": 560202,
+    "low_band_share": 0.11153655288628031,
+    "lab_files": 196,
+    "held_out_files": 39,
+    "held_out_lab": {
+      "learned": {
+        "position_err_m": 1.0678278059595339,
+        "nose_err_deg": 3.52619459287741,
+        "nose_err_p90_deg": 10.740583995410006,
+        "n": 3986
+      },
+      "hand": {
+        "position_err_m": 2.5425754822322277,
+        "nose_err_deg": 5.3233502369600805,
+        "nose_err_p90_deg": 12.641119267782877,
+        "n": 3986
+      }
+    },
+    "fights": {
+      "learned": {
+        "position_err_m": 2.049505561027396,
+        "nose_err_deg": 6.544723546867437,
+        "nose_err_p90_deg": 17.949173163032288,
+        "n": 6470
+      },
+      "hand": {
+        "position_err_m": 5.3789962939699105,
+        "nose_err_deg": 10.59415974860621,
+        "nose_err_p90_deg": 15.415516954462847,
+        "n": 6470
+      },
+      "learned_alt_0_400": {
+        "position_err_m": 2.4522918495371466,
+        "nose_err_deg": 7.736431345944859,
+        "nose_err_p90_deg": 19.226069090005893,
+        "n": 1583
+      },
+      "learned_alt_400_99999": {
+        "position_err_m": 1.920750986535619,
+        "nose_err_deg": 6.211552507421601,
+        "nose_err_p90_deg": 17.64836542679806,
+        "n": 4887
+      }
+    }
+  }
+}
